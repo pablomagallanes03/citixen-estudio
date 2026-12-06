@@ -25,5 +25,12 @@
   },
   "r03": {
     "musica": "tecnologia"
+  },
+  "r05": {
+    "musica": "corporativa-optimista",
+    "plaza-oscura": 90453,
+    "obra": 159674,
+    "plaza-iluminada": 93826,
+    "vecinos": 42694
   }
 }

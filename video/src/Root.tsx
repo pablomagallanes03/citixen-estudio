@@ -5,6 +5,7 @@ import { R02, DURACION_R02 } from './R02';
 import { R02b, DURACION_R02B } from './R02b';
 import { R04, DURACION_R04 } from './R04';
 import { R03, DURACION_R03 } from './R03';
+import { R05, DURACION_R05 } from './R05';
 import { C01, C02, LAMINAS_C01, LAMINAS_C02, ANCHO_C, ALTO_C } from './Carruseles';
 import { P01, P02, P03, P04, LAMINAS_P } from './Publicaciones';
 import { SEMANA1, crearSerie, ANCHO_F, ALTO_F, PortadaR01, CarruselDigitalizarFeed, DIGITALIZAR } from './Feed';
@@ -32,5 +33,6 @@ export const Root: React.FC = () => (
     <Composition id="Digitalizar" component={CarruselDigitalizar} durationInFrames={LAMINAS_DIGITALIZAR.length} fps={FPS} width={1080} height={1350} />
     <Composition id="Guia" component={GuiaEscucha} durationInFrames={PAGINAS_GUIA.length} fps={FPS} width={1080} height={1350} />
     <Composition id="DigitalizarFeed" component={CarruselDigitalizarFeed} durationInFrames={DIGITALIZAR.length} fps={FPS} width={1080} height={1350} />
+    <Composition id="R05" component={R05} durationInFrames={DURACION_R05} fps={FPS} width={ANCHO} height={ALTO} />
   </>
 );

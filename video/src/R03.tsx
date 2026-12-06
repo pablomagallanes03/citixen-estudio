@@ -24,7 +24,7 @@ const useEn = (p: Palabra[], comienzo: string, retraso = 0) => {
 };
 
 // Rótulo fijo: es una demostración con datos de prueba.
-const RotuloDemo: React.FC = () => (
+export const RotuloDemo: React.FC = () => (
   <div style={{ position: 'absolute', top: 230, width: 1080 - 60, textAlign: 'center' }}>
     <span
       style={{
@@ -45,8 +45,8 @@ const RotuloDemo: React.FC = () => (
 
 // Muestra una zona de una captura (coordenadas de la imagen original de 1440×812) dentro de una tarjeta,
 // con un recorrido suave de una zona a otra.
-type Zona = [number, number, number, number]; // x, y, ancho, alto
-const Pantalla: React.FC<{ src: string; desde: Zona; hasta?: Zona; t0?: number; t1?: number; top: number; ancho: number; alto: number; encima?: (escala: number, z: Zona) => React.ReactNode }> = ({
+export type Zona = [number, number, number, number]; // x, y, ancho, alto
+export const Pantalla: React.FC<{ src: string; desde: Zona; hasta?: Zona; t0?: number; t1?: number; top: number; ancho: number; alto: number; encima?: (escala: number, z: Zona) => React.ReactNode }> = ({
   src,
   desde,
   hasta,
@@ -86,7 +86,7 @@ const Pantalla: React.FC<{ src: string; desde: Zona; hasta?: Zona; t0?: number; 
 };
 
 // Escena 1: cartel con QR en la plaza; el teléfono lo enfoca y lo lee.
-const QR: React.FC<{ tam: number }> = ({ tam }) => {
+export const QR: React.FC<{ tam: number }> = ({ tam }) => {
   // Patrón ilustrativo (no es un código real).
   const n = 21;
   const celdas: [number, number][] = [];
