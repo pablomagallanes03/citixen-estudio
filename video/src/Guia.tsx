@@ -143,7 +143,7 @@ const P7: React.FC = () => (
         ['Protege los datos personales antes de analizar.', 'Nombres y datos que alguien escriba por error no deberían llegar a ninguna herramienta.'],
         ['Deja los temas sensibles fuera de la IA externa.', 'Salud, menores y denuncias requieren otro tratamiento.'],
         ['No muestres cifras de grupos muy pequeños.', 'Con pocos aportes, alguien puede ser reconocido.'],
-        ['La IA propone; las personas deciden.', 'Toda conclusión pasa por la revisión de tu equipo.'],
+        ['Citixen propone; las personas deciden.', 'Toda conclusión pasa por la revisión de tu equipo.'],
       ]}
     />
   </Lamina>
@@ -159,7 +159,7 @@ const P8: React.FC = () => (
         ['Verifícalo con tu correo institucional', 'Con .gob, .gov, .gub o .gouv queda verificado de forma automática.'],
         ['Crea tus Lugares', 'Cada uno con su QR para descargar. El plan gratuito incluye hasta 5.'],
         ['Los vecinos opinan sin crear cuenta', 'Escanean el QR y dejan su aporte.'],
-        ['Entiende y responde', 'La IA propone temas y tu equipo los confirma; cada hallazgo, con citas. Registras acciones y respondes.'],
+        ['Entiende y responde', 'Citixen propone temas y tu equipo los confirma; cada hallazgo, con citas. Registras acciones y respondes.'],
       ]}
     />
   </Lamina>

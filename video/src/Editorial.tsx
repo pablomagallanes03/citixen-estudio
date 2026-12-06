@@ -156,7 +156,7 @@ const L2: React.FC = () => (
 const L3: React.FC = () => {
   const filas: [string, string][] = [
     ['Una encuesta al año', 'Lugares abiertos todo el año, cada uno con su QR'],
-    ['Respuestas que nadie lee', 'La IA propone temas y el equipo los confirma'],
+    ['Respuestas que nadie lee', 'Citixen propone temas y el equipo los confirma'],
     ['Conclusiones sin respaldo', 'Cada hallazgo, con citas textuales'],
     ['Nadie sabe qué pasó', 'Acciones con estado y respuesta a los vecinos'],
   ];
@@ -185,7 +185,7 @@ const L3: React.FC = () => {
 const L4: React.FC = () => {
   const pasos: [string, string][] = [
     ['Aporte', 'En el QR del Lugar, sin crear cuenta'],
-    ['Temas', 'La IA propone; el equipo confirma'],
+    ['Temas', 'Citixen propone; el equipo confirma'],
     ['Hallazgos', 'Con citas textuales de los vecinos'],
     ['Acción', 'Con estado y seguimiento'],
     ['Respuesta', 'A quienes participaron'],

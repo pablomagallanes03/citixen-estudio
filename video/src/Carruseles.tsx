@@ -187,7 +187,7 @@ const C02_LAMINAS: Lamina[] = [
   },
   {
     sobre: 'PASO 5 · ENTIENDE Y RESPONDE',
-    titulo: 'La IA propone temas; tu equipo los confirma.',
+    titulo: 'Citixen propone temas; tu equipo los confirma.',
     texto: 'Cada hallazgo, con citas textuales. Registras acciones y respondes a los vecinos.',
     imagen: { src: 'r03/hallazgo.jpg', zona: [912, 248, 400, 420] },
     demo: true,

@@ -311,7 +311,7 @@ export const SEMANA1: Record<string, Pieza[]> = {
     { fondo: 'noche', carrusel: true, ceja: 'PASO 2 · VERIFICACIÓN', titulo: <>Con un correo institucional, el municipio <R>queda verificado solo.</R></>, tam: 88, texto: 'Correos .gob, .gov, .gub o .gouv. Si no, el equipo de Citixen lo revisa.', recorrido: 1, contador: '3 / 7' },
     { fondo: 'navy', carrusel: true, ceja: 'PASO 3 · CREA UN LUGAR', titulo: <>Una plaza, un centro vecinal, <R>una calle.</R></>, tam: 76, texto: 'Cada Lugar tiene su QR. El plan gratuito incluye hasta 5.', arriba: 190, captura: { src: 'r03/lugares.jpg', zona: [84, 103, 1356, 709] }, contador: '4 / 7' },
     { fondo: 'claro', carrusel: true, ceja: 'PASO 4 · LOS VECINOS OPINAN', titulo: <>Escanean el QR y <R>dejan su aporte.</R></>, tam: 84, texto: 'Sin crear cuenta y sin dar su nombre.', arriba: 230, telefono: { src: 'r03/formulario.jpg', ancho: 400 }, contador: '5 / 7' },
-    { fondo: 'noche', carrusel: true, ceja: 'PASO 5 · ENTIENDE Y RESPONDE', titulo: <>La IA propone temas; <R>tu equipo los confirma.</R></>, tam: 72, texto: 'Cada hallazgo, con citas textuales.', arriba: 190, captura: { src: 'r03/hallazgo.jpg', zona: [912, 248, 400, 300] }, contador: '6 / 7' },
+    { fondo: 'noche', carrusel: true, ceja: 'PASO 5 · ENTIENDE Y RESPONDE', titulo: <>Citixen propone temas; <R>tu equipo los confirma.</R></>, tam: 72, texto: 'Cada hallazgo, con citas textuales.', arriba: 190, captura: { src: 'r03/hallazgo.jpg', zona: [912, 248, 400, 300] }, contador: '6 / 7' },
     { fondo: 'navy', carrusel: true, ceja: 'EMPIEZA HOY', titulo: <>Prueba la demo o <R>registra tu municipio.</R></>, tam: 100, texto: 'panel.citixen.app', recorrido: 3, extra: <div style={{ marginTop: 40 }}><span style={{ padding: '18px 36px', borderRadius: 999, background: C.coral, color: '#021B4E', fontWeight: 800, fontSize: 34, letterSpacing: 2 }}>GRATIS PARA MUNICIPIOS</span></div>, contador: '7 / 7' },
   ],
   mito: [
@@ -444,7 +444,7 @@ const DiagramaCaja: React.FC = () => (
 const TablaHoy: React.FC = () => {
   const filas: [string, string][] = [
     ['Una encuesta al año', 'Lugares abiertos todo el año, cada uno con su QR'],
-    ['Respuestas que nadie lee', 'La IA propone temas y el equipo los confirma'],
+    ['Respuestas que nadie lee', 'Citixen propone temas y el equipo los confirma'],
     ['Conclusiones sin respaldo', 'Cada hallazgo, con citas textuales'],
     ['Nadie sabe qué pasó', 'Acciones con estado y respuesta a los vecinos'],
   ];
@@ -474,7 +474,7 @@ const TablaHoy: React.FC = () => {
 const Flujo: React.FC = () => {
   const pasos: [string, string][] = [
     ['Aporte', 'En el QR del Lugar, sin crear cuenta'],
-    ['Temas', 'La IA propone; el equipo confirma'],
+    ['Temas', 'Citixen propone; el equipo confirma'],
     ['Hallazgos', 'Con citas textuales de los vecinos'],
     ['Acción', 'Con estado y seguimiento'],
     ['Respuesta', 'A quienes participaron'],
