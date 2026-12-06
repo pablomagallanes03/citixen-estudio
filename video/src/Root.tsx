@@ -7,7 +7,7 @@ import { R04, DURACION_R04 } from './R04';
 import { R03, DURACION_R03 } from './R03';
 import { C01, C02, LAMINAS_C01, LAMINAS_C02, ANCHO_C, ALTO_C } from './Carruseles';
 import { P01, P02, P03, P04, LAMINAS_P } from './Publicaciones';
-import { SEMANA1, crearSerie, ANCHO_F, ALTO_F } from './Feed';
+import { SEMANA1, crearSerie, ANCHO_F, ALTO_F, PortadaR01 } from './Feed';
 import { ALTO, ANCHO, FPS } from './marca';
 
 export const Root: React.FC = () => (
@@ -26,5 +26,6 @@ export const Root: React.FC = () => (
     {Object.keys(SEMANA1).map((k) => (
       <Composition key={k} id={`S1-${k}`} component={crearSerie(k)} durationInFrames={SEMANA1[k].length} fps={FPS} width={ANCHO_F} height={ALTO_F} />
     ))}
+    <Composition id="PortadaR01" component={PortadaR01} durationInFrames={1} fps={FPS} width={1080} height={1920} />
   </>
 );

@@ -5,7 +5,7 @@ import { LogoCitixen } from './logo';
 
 // Sistema visual del feed de Instagram (pedido de Pablo, 6-dic: «un estilo así», con referencia a un perfil
 // de producto con cabecera fija, títulos enormes con recuadro de resalte, fondos que alternan y un elemento firma).
-// Elemento firma de Citixen: el recorrido JUNTAR → ENTENDER → RESPONDER (tres círculos unidos por una línea punteada).
+// Elemento firma de Citixen: el recorrido ESCUCHAR → ENTENDER → RESPONDER (tres círculos unidos por una línea punteada).
 // 1080×1350. Coral: como máximo dos usos por pieza.
 
 export const ANCHO_F = 1080;
@@ -22,7 +22,9 @@ const FONDOS: Record<Fondo, { bg: string; texto: string; suave: string; linea: s
 export const R: React.FC<{ children: React.ReactNode; coral?: boolean }> = ({ children, coral }) => (
   <span
     style={{
-      background: coral ? C.coral : C.celeste,
+      // Solo la franja central de cada línea: si el recuadro ocupa la línea completa, tapa las letras que
+      // bajan de la línea de arriba (y, p, g, j, comas). Pablo lo detectó en el celular el 6-dic.
+      background: `linear-gradient(to bottom, transparent 15%, ${coral ? C.coral : C.celeste} 15%, ${coral ? C.coral : C.celeste} 91%, transparent 91%)`,
       color: '#021B4E',
       padding: '0 0.14em',
       borderRadius: '0.12em',
@@ -78,7 +80,7 @@ export const Recorrido: React.FC<{ fondo: Fondo; llenos?: number; rotulos?: bool
               <IconoPaso tipo={i as 0 | 1 | 2} color={icono} />
             </div>
             {rotulos ? (
-              <div style={{ marginTop: 10, fontFamily, fontWeight: 800, fontSize: 20, letterSpacing: 3, color: f.suave }}>{['JUNTAR', 'ENTENDER', 'RESPONDER'][i]}</div>
+              <div style={{ marginTop: 10, fontFamily, fontWeight: 800, fontSize: 20, letterSpacing: 3, color: f.suave }}>{['ESCUCHAR', 'ENTENDER', 'RESPONDER'][i]}</div>
             ) : null}
           </div>
         );
@@ -165,7 +167,7 @@ export const Publicacion: React.FC<{ p: Pieza }> = ({ p }) => {
           )
         ) : null}
         {p.titulo ? (
-          <div style={{ marginTop: 22, fontWeight: 900, fontSize: p.tam ?? 112, lineHeight: 1.02, letterSpacing: -(p.tam ?? 112) * 0.045 }}>{p.titulo}</div>
+          <div style={{ marginTop: 22, fontWeight: 900, fontSize: p.tam ?? 112, lineHeight: 1.1, letterSpacing: -(p.tam ?? 112) * 0.045 }}>{p.titulo}</div>
         ) : null}
         {p.texto ? <div style={{ marginTop: 30, fontWeight: 500, fontSize: 36, lineHeight: 1.3, color: conFoto ? 'rgba(255,255,255,0.9)' : f.suave }}>{p.texto}</div> : null}
         {p.extra}
@@ -173,7 +175,7 @@ export const Publicacion: React.FC<{ p: Pieza }> = ({ p }) => {
       {p.recorrido !== undefined ? <Recorrido fondo={conFoto ? 'noche' : p.fondo} llenos={p.recorrido} /> : null}
       {p.pie ? <div style={{ position: 'absolute', left: 72, bottom: 60, fontWeight: 800, fontSize: 32 }}>{p.pie}</div> : null}
       {p.contador ? (
-        <div style={{ position: 'absolute', right: 72, bottom: 62, fontWeight: 700, fontSize: 24, letterSpacing: 3, opacity: 0.55 }}>{p.contador}</div>
+        <div style={{ position: 'absolute', right: 72, bottom: p.recorrido !== undefined ? 24 : 62, fontWeight: 700, fontSize: 22, letterSpacing: 3, opacity: 0.55 }}>{p.contador}</div>
       ) : null}
     </AbsoluteFill>
   );
@@ -302,7 +304,7 @@ export const SEMANA1: Record<string, Pieza[]> = {
     { fondo: 'navy', carrusel: true, ceja: 'SU LÍMITE', titulo: <>Una votación <R>al año.</R></>, tam: 112, texto: 'Y después, poca información sobre qué pasó con lo votado.', extra: <Meses fondo="navy" />, contador: '5 / 6' },
     { fondo: 'claro', carrusel: true, ceja: 'LA PREGUNTA', titulo: <>¿Y si los vecinos pudieran participar <R>todo el año</R>, y ver qué se hizo con lo que dijeron?</>, tam: 84, texto: 'Te leemos en los comentarios.', recorrido: 3, contador: '6 / 6' },
   ],
-  frase: [{ fondo: 'navy', titulo: <>Escuchar no es preguntar.<br /><br />Es <R>juntar, entender y responder.</R></>, tam: 112, arriba: 230, recorrido: 3 }],
+  frase: [{ fondo: 'navy', titulo: <>Escuchar no es preguntar.<br /><br />Es <R>juntar, entender y responder.</R></>, tam: 112, arriba: 330 }],
   municipio: [
     { fondo: 'navy', carrusel: true, ceja: 'CITIXEN ESCUCHA', titulo: <>Escuchar a tu ciudad, <R>paso a paso.</R></>, tam: 100, texto: 'Cómo empieza un municipio →', arriba: 230, telefono: { src: 'r03/formulario.jpg', ancho: 430 } },
     { fondo: 'claro', carrusel: true, ceja: 'PASO 1 · REGISTRO GRATIS', titulo: <>Entra a <R>panel.citixen.app</R> y registra tu municipio.</>, tam: 92, texto: 'Dos pasos y un código que llega por correo. Gratis y sin vencimiento.', recorrido: 1, contador: '2 / 7' },
@@ -324,7 +326,7 @@ export const SEMANA1: Record<string, Pieza[]> = {
           </div>
           <div style={{ height: 60 }} />
           <span style={{ padding: '10px 24px', borderRadius: 999, background: C.celeste, color: '#021B4E', fontWeight: 800, fontSize: 28, letterSpacing: 4 }}>REALIDAD</span>
-          <div style={{ marginTop: 26, fontWeight: 900, fontSize: 80, lineHeight: 1.04, letterSpacing: -3 }}>
+          <div style={{ marginTop: 26, fontWeight: 900, fontSize: 80, lineHeight: 1.1, letterSpacing: -3 }}>
             También es opinar sobre tu plaza, tu calle o tu barrio, <R>y saber qué se hizo con eso.</R>
           </div>
         </>
@@ -342,3 +344,28 @@ export const crearSerie = (clave: string): React.FC => {
   const C1: React.FC = () => <Serie piezas={SEMANA1[clave]} />;
   return C1;
 };
+
+// Portada de Reel (1080×1920). La grilla del perfil muestra el centro en 3:4 (1080×1440, de y=240 a y=1680):
+// todo lo importante va dentro de esa zona.
+export const PortadaReel: React.FC<{ foto: string; ceja: string; titulo: React.ReactNode; tam?: number }> = ({ foto, ceja, titulo, tam = 120 }) => (
+  <AbsoluteFill style={{ background: '#021B4E', fontFamily, color: C.blanco }}>
+    <Img src={staticFile(foto)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+    <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(2,27,78,0.6) 0%, rgba(2,27,78,0.15) 30%, rgba(2,27,78,0.6) 55%, rgba(2,27,78,0.97) 85%)' }} />
+    <div style={{ position: 'absolute', left: 72, top: 290 }}>
+      <LogoCitixen alto={56} />
+    </div>
+    <div style={{ position: 'absolute', left: 72, right: 72, top: 1020 }}>
+      <span style={{ display: 'inline-block', padding: '10px 20px', borderRadius: 999, background: C.celeste, color: '#021B4E', fontWeight: 800, fontSize: 28, letterSpacing: 4 }}>{ceja}</span>
+      <div style={{ marginTop: 24, fontWeight: 900, fontSize: tam, lineHeight: 1.1, letterSpacing: -tam * 0.045 }}>{titulo}</div>
+    </div>
+  </AbsoluteFill>
+);
+
+export const PortadaR01: React.FC = () => (
+  <PortadaReel
+    foto="feed/porto-alegre.jpg"
+    ceja="HISTORIA · 1989"
+    titulo={<>Una ciudad hizo algo <R>impensado.</R></>}
+    tam={118}
+  />
+);
