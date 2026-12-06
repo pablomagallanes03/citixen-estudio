@@ -2,11 +2,20 @@ import React from 'react';
 import { Composition } from 'remotion';
 import { R01, DURACION_R01 } from './R01';
 import { R02, DURACION_R02 } from './R02';
+import { R02b, DURACION_R02B } from './R02b';
+import { R04, DURACION_R04 } from './R04';
+import { R03, DURACION_R03 } from './R03';
+import { C01, C02, LAMINAS_C01, LAMINAS_C02, ANCHO_C, ALTO_C } from './Carruseles';
 import { ALTO, ANCHO, FPS } from './marca';
 
 export const Root: React.FC = () => (
   <>
     <Composition id="R01" component={R01} durationInFrames={DURACION_R01} fps={FPS} width={ANCHO} height={ALTO} />
     <Composition id="R02" component={R02} durationInFrames={DURACION_R02} fps={FPS} width={ANCHO} height={ALTO} />
+    <Composition id="R03" component={R03} durationInFrames={DURACION_R03} fps={FPS} width={ANCHO} height={ALTO} />
+    <Composition id="R04" component={R04} durationInFrames={DURACION_R04} fps={FPS} width={ANCHO} height={ALTO} />
+    <Composition id="R02b" component={R02b} durationInFrames={DURACION_R02B} fps={FPS} width={ANCHO} height={ALTO} />
+    <Composition id="C01" component={C01} durationInFrames={LAMINAS_C01} fps={FPS} width={ANCHO_C} height={ALTO_C} />
+    <Composition id="C02" component={C02} durationInFrames={LAMINAS_C02} fps={FPS} width={ANCHO_C} height={ALTO_C} />
   </>
 );

@@ -1,0 +1,333 @@
+[
+ {
+  "texto": "En una cuadra hay un bache, una luminaria rota y una plaza abandonada.",
+  "duracion": 3.715,
+  "palabras": [
+   {
+    "w": "En",
+    "s": 0.0,
+    "e": 0.08
+   },
+   {
+    "w": "una",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "w": "cuadra",
+    "s": 0.32,
+    "e": 0.64
+   },
+   {
+    "w": "hay",
+    "s": 0.64,
+    "e": 0.72
+   },
+   {
+    "w": "un",
+    "s": 0.72,
+    "e": 0.8
+   },
+   {
+    "w": "bache",
+    "s": 0.8,
+    "e": 1.28
+   },
+   {
+    "w": "una",
+    "s": 1.28,
+    "e": 1.52
+   },
+   {
+    "w": "luminaria",
+    "s": 1.52,
+    "e": 2.0
+   },
+   {
+    "w": "rota",
+    "s": 2.0,
+    "e": 2.32
+   },
+   {
+    "w": "y",
+    "s": 2.32,
+    "e": 2.4
+   },
+   {
+    "w": "una",
+    "s": 2.4,
+    "e": 2.64
+   },
+   {
+    "w": "plaza",
+    "s": 2.64,
+    "e": 2.96
+   },
+   {
+    "w": "abandonada",
+    "s": 2.96,
+    "e": 3.68
+   }
+  ]
+ },
+ {
+  "texto": "El presupuesto alcanza para arreglar una sola.",
+  "duracion": 2.601,
+  "palabras": [
+   {
+    "w": "El",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "presupuesto",
+    "s": 0.16,
+    "e": 0.64
+   },
+   {
+    "w": "alcanza",
+    "s": 0.64,
+    "e": 1.12
+   },
+   {
+    "w": "para",
+    "s": 1.12,
+    "e": 1.28
+   },
+   {
+    "w": "arreglar",
+    "s": 1.28,
+    "e": 1.76
+   },
+   {
+    "w": "una",
+    "s": 1.76,
+    "e": 2.0
+   },
+   {
+    "w": "sola",
+    "s": 2.0,
+    "e": 2.4
+   }
+  ]
+ },
+ {
+  "texto": "¿Quién debería elegir cuál va primero?",
+  "duracion": 2.043,
+  "palabras": [
+   {
+    "w": "Quién",
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "w": "debería",
+    "s": 0.24,
+    "e": 0.56
+   },
+   {
+    "w": "elegir",
+    "s": 0.56,
+    "e": 1.04
+   },
+   {
+    "w": "Cuál",
+    "s": 1.04,
+    "e": 1.28
+   },
+   {
+    "w": "va",
+    "s": 1.28,
+    "e": 1.36
+   },
+   {
+    "w": "primero",
+    "s": 1.36,
+    "e": 1.84
+   }
+  ]
+ },
+ {
+  "texto": "Algunos dicen: los técnicos del municipio, que conocen los costos y las prioridades.",
+  "duracion": 4.412,
+  "palabras": [
+   {
+    "w": "Algunos",
+    "s": 0.0,
+    "e": 0.4
+   },
+   {
+    "w": "dicen",
+    "s": 0.4,
+    "e": 0.88
+   },
+   {
+    "w": "los",
+    "s": 0.88,
+    "e": 1.04
+   },
+   {
+    "w": "técnicos",
+    "s": 1.04,
+    "e": 1.52
+   },
+   {
+    "w": "del",
+    "s": 1.52,
+    "e": 1.68
+   },
+   {
+    "w": "municipio",
+    "s": 1.68,
+    "e": 2.4
+   },
+   {
+    "w": "que",
+    "s": 2.4,
+    "e": 2.48
+   },
+   {
+    "w": "conocen",
+    "s": 2.48,
+    "e": 2.88
+   },
+   {
+    "w": "los",
+    "s": 2.88,
+    "e": 3.04
+   },
+   {
+    "w": "costos",
+    "s": 3.04,
+    "e": 3.36
+   },
+   {
+    "w": "y",
+    "s": 3.36,
+    "e": 3.44
+   },
+   {
+    "w": "las",
+    "s": 3.44,
+    "e": 3.52
+   },
+   {
+    "w": "prioridades",
+    "s": 3.52,
+    "e": 4.4
+   }
+  ]
+ },
+ {
+  "texto": "Otros dicen: los vecinos, que son quienes pasan por ahí todos los días.",
+  "duracion": 3.437,
+  "palabras": [
+   {
+    "w": "Otros",
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "w": "dicen",
+    "s": 0.32,
+    "e": 0.72
+   },
+   {
+    "w": "los",
+    "s": 0.72,
+    "e": 0.88
+   },
+   {
+    "w": "vecinos",
+    "s": 0.88,
+    "e": 1.44
+   },
+   {
+    "w": "que",
+    "s": 1.44,
+    "e": 1.52
+   },
+   {
+    "w": "son",
+    "s": 1.52,
+    "e": 1.76
+   },
+   {
+    "w": "quienes",
+    "s": 1.76,
+    "e": 2.0
+   },
+   {
+    "w": "pasan",
+    "s": 2.0,
+    "e": 2.24
+   },
+   {
+    "w": "por",
+    "s": 2.24,
+    "e": 2.32
+   },
+   {
+    "w": "ahí",
+    "s": 2.32,
+    "e": 2.48
+   },
+   {
+    "w": "todos",
+    "s": 2.48,
+    "e": 2.72
+   },
+   {
+    "w": "los",
+    "s": 2.72,
+    "e": 2.88
+   },
+   {
+    "w": "días",
+    "s": 2.88,
+    "e": 3.36
+   }
+  ]
+ },
+ {
+  "texto": "¿Y ustedes? ¿Técnicos, vecinos... o los dos?",
+  "duracion": 3.251,
+  "palabras": [
+   {
+    "w": "Y",
+    "s": 0.0,
+    "e": 0.08
+   },
+   {
+    "w": "ustedes",
+    "s": 0.08,
+    "e": 0.88
+   },
+   {
+    "w": "Técnicos",
+    "s": 1.04,
+    "e": 1.6
+   },
+   {
+    "w": "vecinos",
+    "s": 1.6,
+    "e": 2.32
+   },
+   {
+    "w": "o",
+    "s": 2.4,
+    "e": 2.56
+   },
+   {
+    "w": "los",
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "w": "dos",
+    "s": 2.72,
+    "e": 3.2
+   }
+  ]
+ }
+]

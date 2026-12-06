@@ -14,5 +14,16 @@
     "planos": 42701,
     "sillas": 1191,
     "multitud": 3630
+  },
+  "r02b": {
+    "musica": "dia-largo",
+    "obra": 342533,
+    "vecinos": 33569
+  },
+  "r04": {
+    "musica": "corporativa-optimista"
+  },
+  "r03": {
+    "musica": "tecnologia"
   }
 }

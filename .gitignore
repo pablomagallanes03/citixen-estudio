@@ -3,3 +3,4 @@ node_modules/
 salida/
 video/public/*/*.mp4
 video/public/*/*.mp3
+video/public/*/.tomas/

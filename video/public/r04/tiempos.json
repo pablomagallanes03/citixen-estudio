@@ -1,0 +1,368 @@
+[
+ {
+  "texto": "Tres señales de que un municipio no está escuchando.",
+  "duracion": 2.601,
+  "palabras": [
+   {
+    "w": "Tres",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "señales",
+    "s": 0.16,
+    "e": 0.64
+   },
+   {
+    "w": "de",
+    "s": 0.64,
+    "e": 0.72
+   },
+   {
+    "w": "que",
+    "s": 0.72,
+    "e": 0.88
+   },
+   {
+    "w": "un",
+    "s": 0.88,
+    "e": 0.96
+   },
+   {
+    "w": "municipio",
+    "s": 0.96,
+    "e": 1.44
+   },
+   {
+    "w": "no",
+    "s": 1.52,
+    "e": 1.6
+   },
+   {
+    "w": "está",
+    "s": 1.6,
+    "e": 1.76
+   },
+   {
+    "w": "escuchando",
+    "s": 1.76,
+    "e": 2.48
+   }
+  ]
+ },
+ {
+  "texto": "Uno: los reclamos llegan por mil canales... y nadie los junta.",
+  "duracion": 3.437,
+  "palabras": [
+   {
+    "w": "Uno",
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "w": "los",
+    "s": 0.32,
+    "e": 0.56
+   },
+   {
+    "w": "reclamos",
+    "s": 0.56,
+    "e": 1.04
+   },
+   {
+    "w": "llegan",
+    "s": 1.12,
+    "e": 1.44
+   },
+   {
+    "w": "por",
+    "s": 1.44,
+    "e": 1.6
+   },
+   {
+    "w": "mil",
+    "s": 1.6,
+    "e": 1.84
+   },
+   {
+    "w": "canales",
+    "s": 1.84,
+    "e": 2.4
+   },
+   {
+    "w": "y",
+    "s": 2.4,
+    "e": 2.48
+   },
+   {
+    "w": "nadie",
+    "s": 2.48,
+    "e": 2.88
+   },
+   {
+    "w": "los",
+    "s": 2.88,
+    "e": 2.96
+   },
+   {
+    "w": "junta",
+    "s": 2.96,
+    "e": 3.44
+   }
+  ]
+ },
+ {
+  "texto": "Dos: se pregunta una vez, y nunca se cuenta qué se hizo con las respuestas.",
+  "duracion": 3.901,
+  "palabras": [
+   {
+    "w": "Dos",
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "w": "se",
+    "s": 0.32,
+    "e": 0.64
+   },
+   {
+    "w": "pregunta",
+    "s": 0.64,
+    "e": 0.96
+   },
+   {
+    "w": "una",
+    "s": 0.96,
+    "e": 1.12
+   },
+   {
+    "w": "vez",
+    "s": 1.12,
+    "e": 1.44
+   },
+   {
+    "w": "y",
+    "s": 1.52,
+    "e": 1.6
+   },
+   {
+    "w": "nunca",
+    "s": 1.6,
+    "e": 1.84
+   },
+   {
+    "w": "se",
+    "s": 1.84,
+    "e": 2.08
+   },
+   {
+    "w": "cuenta",
+    "s": 2.08,
+    "e": 2.4
+   },
+   {
+    "w": "qué",
+    "s": 2.4,
+    "e": 2.48
+   },
+   {
+    "w": "se",
+    "s": 2.48,
+    "e": 2.64
+   },
+   {
+    "w": "hizo",
+    "s": 2.64,
+    "e": 2.88
+   },
+   {
+    "w": "con",
+    "s": 2.88,
+    "e": 3.04
+   },
+   {
+    "w": "las",
+    "s": 3.04,
+    "e": 3.2
+   },
+   {
+    "w": "respuestas",
+    "s": 3.2,
+    "e": 3.84
+   }
+  ]
+ },
+ {
+  "texto": "Tres: las decisiones se explican con opiniones, no con lo que dijo la gente.",
+  "duracion": 3.715,
+  "palabras": [
+   {
+    "w": "Tres",
+    "s": 0.0,
+    "e": 0.4
+   },
+   {
+    "w": "Las",
+    "s": 0.4,
+    "e": 0.56
+   },
+   {
+    "w": "decisiones",
+    "s": 0.56,
+    "e": 1.04
+   },
+   {
+    "w": "se",
+    "s": 1.04,
+    "e": 1.12
+   },
+   {
+    "w": "explican",
+    "s": 1.12,
+    "e": 1.52
+   },
+   {
+    "w": "con",
+    "s": 1.52,
+    "e": 1.6
+   },
+   {
+    "w": "opiniones",
+    "s": 1.6,
+    "e": 2.24
+   },
+   {
+    "w": "no",
+    "s": 2.24,
+    "e": 2.4
+   },
+   {
+    "w": "con",
+    "s": 2.4,
+    "e": 2.56
+   },
+   {
+    "w": "lo",
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "w": "que",
+    "s": 2.72,
+    "e": 2.8
+   },
+   {
+    "w": "dijo",
+    "s": 2.8,
+    "e": 3.04
+   },
+   {
+    "w": "la",
+    "s": 3.04,
+    "e": 3.12
+   },
+   {
+    "w": "gente",
+    "s": 3.12,
+    "e": 3.6
+   }
+  ]
+ },
+ {
+  "texto": "Escuchar no es preguntar. Es juntar, entender y responder.",
+  "duracion": 3.762,
+  "palabras": [
+   {
+    "w": "Escuchar",
+    "s": 0.0,
+    "e": 0.56
+   },
+   {
+    "w": "no",
+    "s": 0.56,
+    "e": 0.64
+   },
+   {
+    "w": "es",
+    "s": 0.64,
+    "e": 0.8
+   },
+   {
+    "w": "preguntar",
+    "s": 0.8,
+    "e": 1.44
+   },
+   {
+    "w": "es",
+    "s": 1.44,
+    "e": 1.6
+   },
+   {
+    "w": "juntar",
+    "s": 1.6,
+    "e": 2.16
+   },
+   {
+    "w": "entender",
+    "s": 2.24,
+    "e": 2.8
+   },
+   {
+    "w": "y",
+    "s": 2.8,
+    "e": 2.88
+   },
+   {
+    "w": "responder",
+    "s": 2.88,
+    "e": 3.6
+   }
+  ]
+ },
+ {
+  "texto": "Para eso existe Citixen Escucha, gratis para municipios.",
+  "duracion": 3.204,
+  "palabras": [
+   {
+    "w": "Para",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "eso",
+    "s": 0.16,
+    "e": 0.32
+   },
+   {
+    "w": "existe",
+    "s": 0.32,
+    "e": 0.64
+   },
+   {
+    "w": "Cityzen",
+    "s": 0.64,
+    "e": 1.12
+   },
+   {
+    "w": "escucha",
+    "s": 1.12,
+    "e": 1.68
+   },
+   {
+    "w": "gratis",
+    "s": 1.68,
+    "e": 2.08
+   },
+   {
+    "w": "para",
+    "s": 2.08,
+    "e": 2.32
+   },
+   {
+    "w": "municipios",
+    "s": 2.32,
+    "e": 3.12
+   }
+  ]
+ }
+]
