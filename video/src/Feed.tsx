@@ -1,0 +1,344 @@
+import React from 'react';
+import { AbsoluteFill, Img, staticFile, useCurrentFrame } from 'remotion';
+import { C, fontFamily } from './marca';
+import { LogoCitixen } from './logo';
+
+// Sistema visual del feed de Instagram (pedido de Pablo, 6-dic: «un estilo así», con referencia a un perfil
+// de producto con cabecera fija, títulos enormes con recuadro de resalte, fondos que alternan y un elemento firma).
+// Elemento firma de Citixen: el recorrido JUNTAR → ENTENDER → RESPONDER (tres círculos unidos por una línea punteada).
+// 1080×1350. Coral: como máximo dos usos por pieza.
+
+export const ANCHO_F = 1080;
+export const ALTO_F = 1350;
+
+type Fondo = 'noche' | 'navy' | 'claro';
+const FONDOS: Record<Fondo, { bg: string; texto: string; suave: string; linea: string }> = {
+  noche: { bg: '#021B4E', texto: '#ffffff', suave: 'rgba(255,255,255,0.78)', linea: 'rgba(255,255,255,0.16)' },
+  navy: { bg: '#0A3D91', texto: '#ffffff', suave: 'rgba(255,255,255,0.82)', linea: 'rgba(255,255,255,0.2)' },
+  claro: { bg: '#E4EEF6', texto: '#021B4E', suave: 'rgba(2,27,78,0.75)', linea: 'rgba(10,61,145,0.18)' },
+};
+
+// Recuadro de resalte para la frase clave.
+export const R: React.FC<{ children: React.ReactNode; coral?: boolean }> = ({ children, coral }) => (
+  <span
+    style={{
+      background: coral ? C.coral : C.celeste,
+      color: '#021B4E',
+      padding: '0 0.14em',
+      borderRadius: '0.12em',
+      boxDecorationBreak: 'clone',
+      WebkitBoxDecorationBreak: 'clone',
+    }}
+  >
+    {children}
+  </span>
+);
+
+const IconoPaso: React.FC<{ tipo: 0 | 1 | 2; color: string }> = ({ tipo, color }) => (
+  <svg width={56} height={56} viewBox="0 0 56 56" fill="none" stroke={color} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round">
+    {tipo === 0 && <path d="M10 14 h36 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-20 l-10 9 v-9 h-6 a4 4 0 0 1 -4 -4 v-16 a4 4 0 0 1 4 -4z" />}
+    {tipo === 1 && (
+      <>
+        <circle cx={24} cy={24} r={13} />
+        <path d="M34 34 L46 46" />
+      </>
+    )}
+    {tipo === 2 && <path d="M12 29 L23 40 L44 17" />}
+  </svg>
+);
+
+// Elemento firma: tres pasos; «llenos» indica cuántos están completos (como un sello).
+export const Recorrido: React.FC<{ fondo: Fondo; llenos?: number; rotulos?: boolean }> = ({ fondo, llenos = 3, rotulos = true }) => {
+  const f = FONDOS[fondo];
+  const xs = [190, 540, 890];
+  return (
+    <div style={{ position: 'absolute', left: 0, top: 1100, width: 1080, height: 200 }}>
+      <svg width={1080} height={200} style={{ position: 'absolute' }}>
+        <line x1={0} y1={70} x2={1080} y2={70} stroke={f.linea} strokeWidth={5} strokeDasharray="14 16" />
+      </svg>
+      {xs.map((x, i) => {
+        const lleno = i < llenos;
+        const fill = lleno ? (fondo === 'claro' ? '#0A3D91' : C.blanco) : 'transparent';
+        const icono = lleno ? (fondo === 'claro' ? C.blanco : '#021B4E') : fondo === 'claro' ? '#0A3D91' : C.blanco;
+        return (
+          <div key={x} style={{ position: 'absolute', left: x - 70, top: 0, width: 140, textAlign: 'center' }}>
+            <div
+              style={{
+                width: 140,
+                height: 140,
+                borderRadius: 70,
+                background: fill,
+                border: lleno ? 'none' : `4px solid ${f.linea.replace(/0\.\d+\)/, '0.6)')}`,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                boxShadow: lleno ? '0 10px 30px rgba(0,0,0,0.18)' : undefined,
+              }}
+            >
+              <IconoPaso tipo={i as 0 | 1 | 2} color={icono} />
+            </div>
+            {rotulos ? (
+              <div style={{ marginTop: 10, fontFamily, fontWeight: 800, fontSize: 20, letterSpacing: 3, color: f.suave }}>{['JUNTAR', 'ENTENDER', 'RESPONDER'][i]}</div>
+            ) : null}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// Aros punteados de fondo (rutas), parte del lenguaje visual.
+const Aros: React.FC<{ fondo: Fondo }> = ({ fondo }) => (
+  <svg width={1080} height={1350} style={{ position: 'absolute' }}>
+    <circle cx={1010} cy={120} r={330} fill="none" stroke={FONDOS[fondo].linea} strokeWidth={22} strokeDasharray="38 30" />
+    <circle cx={-60} cy={980} r={260} fill="none" stroke={FONDOS[fondo].linea} strokeWidth={16} strokeDasharray="30 26" />
+  </svg>
+);
+
+const Cabecera: React.FC<{ fondo: Fondo; carrusel?: boolean; sobreFoto?: boolean }> = ({ fondo, carrusel, sobreFoto }) => {
+  const oscuro = fondo !== 'claro' || sobreFoto;
+  return (
+    <>
+      <div
+        style={{
+          position: 'absolute',
+          left: 56,
+          top: 52,
+          padding: oscuro ? 0 : '12px 20px',
+          borderRadius: 16,
+          background: oscuro ? 'transparent' : '#021B4E',
+        }}
+      >
+        <LogoCitixen alto={oscuro ? 50 : 40} />
+      </div>
+      {carrusel ? (
+        <svg width={64} height={64} viewBox="0 0 64 64" style={{ position: 'absolute', right: 56, top: 50 }}>
+          <rect x={6} y={14} width={38} height={44} rx={8} fill="none" stroke={oscuro ? C.blanco : '#021B4E'} strokeWidth={5} />
+          <path d="M18 6 h32 a8 8 0 0 1 8 8 v34" fill="none" stroke={oscuro ? C.blanco : '#021B4E'} strokeWidth={5} strokeLinecap="round" />
+        </svg>
+      ) : null}
+    </>
+  );
+};
+
+export type Pieza = {
+  fondo: Fondo;
+  foto?: string; // ruta dentro de public/
+  focoFoto?: string; // object-position
+  telefono?: { src: string; ancho?: number; posicion?: string };
+  captura?: { src: string; zona: [number, number, number, number]; anchoImg?: number };
+  ceja?: string;
+  titulo?: React.ReactNode;
+  tam?: number;
+  texto?: React.ReactNode;
+  recorrido?: number; // cuántos pasos llenos; sin valor = no se muestra
+  pie?: React.ReactNode;
+  carrusel?: boolean;
+  contador?: string;
+  extra?: React.ReactNode;
+  arriba?: number; // posición vertical del bloque de texto
+};
+
+export const Publicacion: React.FC<{ p: Pieza }> = ({ p }) => {
+  const f = FONDOS[p.fondo];
+  const conFoto = Boolean(p.foto);
+  const colorTexto = conFoto ? C.blanco : f.texto;
+  return (
+    <AbsoluteFill style={{ background: f.bg, fontFamily, color: colorTexto, overflow: 'hidden' }}>
+      {conFoto ? (
+        <>
+          <Img src={staticFile(p.foto as string)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.focoFoto ?? 'center' }} />
+          <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(2,27,78,0.55) 0%, rgba(2,27,78,0.1) 30%, rgba(2,27,78,0.55) 55%, rgba(2,27,78,0.96) 100%)' }} />
+        </>
+      ) : (
+        <Aros fondo={p.fondo} />
+      )}
+      <Cabecera fondo={p.fondo} carrusel={p.carrusel} sobreFoto={conFoto} />
+      {p.telefono ? <Telefono {...p.telefono} /> : null}
+      {p.captura ? <Captura {...p.captura} /> : null}
+      <div style={{ position: 'absolute', left: 72, right: 72, top: p.arriba ?? (conFoto ? 700 : 250) }}>
+        {p.ceja ? (
+          conFoto ? (
+            <span style={{ display: 'inline-block', padding: '10px 20px', borderRadius: 999, background: C.celeste, color: '#021B4E', fontWeight: 800, fontSize: 26, letterSpacing: 4 }}>{p.ceja}</span>
+          ) : (
+            <div style={{ fontWeight: 800, fontSize: 28, letterSpacing: 5, color: p.fondo === 'claro' ? '#0A3D91' : C.celeste }}>{p.ceja}</div>
+          )
+        ) : null}
+        {p.titulo ? (
+          <div style={{ marginTop: 22, fontWeight: 900, fontSize: p.tam ?? 112, lineHeight: 1.02, letterSpacing: -(p.tam ?? 112) * 0.045 }}>{p.titulo}</div>
+        ) : null}
+        {p.texto ? <div style={{ marginTop: 30, fontWeight: 500, fontSize: 36, lineHeight: 1.3, color: conFoto ? 'rgba(255,255,255,0.9)' : f.suave }}>{p.texto}</div> : null}
+        {p.extra}
+      </div>
+      {p.recorrido !== undefined ? <Recorrido fondo={conFoto ? 'noche' : p.fondo} llenos={p.recorrido} /> : null}
+      {p.pie ? <div style={{ position: 'absolute', left: 72, bottom: 60, fontWeight: 800, fontSize: 32 }}>{p.pie}</div> : null}
+      {p.contador ? (
+        <div style={{ position: 'absolute', right: 72, bottom: 62, fontWeight: 700, fontSize: 24, letterSpacing: 3, opacity: 0.55 }}>{p.contador}</div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+// Teléfono con una captura real del producto.
+const Telefono: React.FC<{ src: string; ancho?: number; posicion?: string }> = ({ src, ancho = 500, posicion = 'top' }) => {
+  const alto = ancho * 1.95;
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 1080 - ancho - 30,
+        top: 700,
+        width: ancho,
+        height: alto,
+        borderRadius: 70,
+        background: '#0b1020',
+        padding: 18,
+        boxShadow: '0 40px 90px rgba(0,0,0,0.45)',
+        transform: 'rotate(-4deg)',
+      }}
+    >
+      <div style={{ width: '100%', height: '100%', borderRadius: 54, overflow: 'hidden', background: '#fff' }}>
+        <Img src={staticFile(src)} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: posicion }} />
+      </div>
+    </div>
+  );
+};
+
+// Captura de pantalla del panel en una tarjeta (zona en coordenadas de la imagen original).
+const Captura: React.FC<{ src: string; zona: [number, number, number, number]; anchoImg?: number }> = ({ src, zona, anchoImg = 1440 }) => {
+  const ancho = 936;
+  const escala = ancho / zona[2];
+  const alto = Math.min(500, zona[3] * escala);
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 72,
+        top: 600,
+        width: ancho,
+        height: alto,
+        borderRadius: 26,
+        overflow: 'hidden',
+        background: '#e7ecf0',
+        boxShadow: '0 30px 70px rgba(0,0,0,0.35)',
+      }}
+    >
+      <Img src={staticFile(src)} style={{ position: 'absolute', left: -zona[0] * escala, top: -zona[1] * escala, width: anchoImg * escala, maxWidth: 'none' }} />
+      <div style={{ position: 'absolute', right: 14, top: 14, padding: '8px 16px', borderRadius: 999, background: 'rgba(2,27,78,0.88)', fontWeight: 700, fontSize: 18, letterSpacing: 2, color: C.blanco }}>
+        DEMO CON DATOS DE PRUEBA
+      </div>
+    </div>
+  );
+};
+
+const Meses: React.FC<{ fondo: Fondo }> = ({ fondo }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 16, marginTop: 50 }}>
+    {['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'].map((m, k) => (
+      <div
+        key={m}
+        style={{
+          height: 110,
+          borderRadius: 18,
+          border: `3px solid ${FONDOS[fondo].linea}`,
+          background: k === 9 ? C.celeste : 'transparent',
+          color: k === 9 ? '#021B4E' : FONDOS[fondo].suave,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontWeight: 800,
+          fontSize: 28,
+          letterSpacing: 2,
+        }}
+      >
+        {m}
+      </div>
+    ))}
+  </div>
+);
+
+// ───────────────────────── Semana 1 (textos aprobados por Pablo el 6-dic) ─────────────────────────
+
+export const SEMANA1: Record<string, Pieza[]> = {
+  // Tres publicaciones fijadas que forman un conjunto.
+  fijada1: [{ fondo: 'noche', ceja: 'CITIXEN', titulo: <>Tu ciudad.<br />Tu voz.<br /><R>Tu decisión.</R></>, tam: 150, arriba: 300, recorrido: 3 }],
+  fijada2: [
+    {
+      fondo: 'noche',
+      foto: 'feed/plaza.jpg',
+      ceja: 'QUÉ ES CITIXEN',
+      titulo: <>Ayudamos a los municipios a escuchar a sus vecinos <R>todo el año.</R></>,
+      tam: 84,
+      texto: 'Juntar lo que dice la gente, entenderlo y responder.',
+      arriba: 700,
+    },
+  ],
+  fijada3: [
+    {
+      fondo: 'claro',
+      ceja: 'QUÉ VAS A ENCONTRAR AQUÍ',
+      titulo: <>Historias, debates y herramientas para <R>ciudades que escuchan.</R></>,
+      tam: 100,
+      texto: 'Síguenos y súmate a la conversación.',
+      recorrido: 1,
+    },
+  ],
+  pregunta: [
+    {
+      fondo: 'noche',
+      foto: 'feed/baches.jpg',
+      focoFoto: 'center 70%',
+      ceja: 'PREGUNTA DE LA SEMANA',
+      titulo: <>Si pudieras arreglar <R coral>UNA</R> sola cosa de tu cuadra, ¿cuál sería?</>,
+      tam: 88,
+      texto: 'Te leemos en los comentarios.',
+      arriba: 640,
+    },
+  ],
+  presupuesto: [
+    { fondo: 'noche', foto: 'feed/porto-alegre.jpg', carrusel: true, ceja: 'PRESUPUESTO PARTICIPATIVO', titulo: <>Qué es y por qué <R>casi nunca alcanza.</R></>, tam: 100, texto: 'En 6 láminas →', arriba: 700 },
+    { fondo: 'navy', carrusel: true, ceja: 'QUÉ ES', titulo: <>Los vecinos deciden en qué se invierte <R>una parte del presupuesto</R> público.</>, tam: 92, texto: 'No es una encuesta de opinión: lo que se vota se presupuesta.', contador: '2 / 6' },
+    { fondo: 'claro', carrusel: true, ceja: 'DE DÓNDE VIENE', titulo: <><span style={{ fontSize: 250, color: C.coral, letterSpacing: -12 }}>1989</span><br />Porto Alegre, Brasil.</>, tam: 96, texto: 'La ciudad abrió asambleas barrio por barrio para decidir juntos en qué gastar.', arriba: 200, contador: '3 / 6' },
+    { fondo: 'noche', carrusel: true, ceja: 'QUÉ LOGRÓ', titulo: <>Las prioridades de los barrios empezaron a <R>marcar dónde se invertía.</R></>, tam: 92, texto: 'La idea cruzó fronteras: hoy se usa en miles de ciudades del mundo.', recorrido: 2, contador: '4 / 6' },
+    { fondo: 'navy', carrusel: true, ceja: 'SU LÍMITE', titulo: <>Una votación <R>al año.</R></>, tam: 112, texto: 'Y después, poca información sobre qué pasó con lo votado.', extra: <Meses fondo="navy" />, contador: '5 / 6' },
+    { fondo: 'claro', carrusel: true, ceja: 'LA PREGUNTA', titulo: <>¿Y si los vecinos pudieran participar <R>todo el año</R>, y ver qué se hizo con lo que dijeron?</>, tam: 84, texto: 'Te leemos en los comentarios.', recorrido: 3, contador: '6 / 6' },
+  ],
+  frase: [{ fondo: 'navy', titulo: <>Escuchar no es preguntar.<br /><br />Es <R>juntar, entender y responder.</R></>, tam: 112, arriba: 230, recorrido: 3 }],
+  municipio: [
+    { fondo: 'navy', carrusel: true, ceja: 'CITIXEN ESCUCHA', titulo: <>Escuchar a tu ciudad, <R>paso a paso.</R></>, tam: 100, texto: 'Cómo empieza un municipio →', arriba: 230, telefono: { src: 'r03/formulario.jpg', ancho: 430 } },
+    { fondo: 'claro', carrusel: true, ceja: 'PASO 1 · REGISTRO GRATIS', titulo: <>Entra a <R>panel.citixen.app</R> y registra tu municipio.</>, tam: 92, texto: 'Dos pasos y un código que llega por correo. Gratis y sin vencimiento.', recorrido: 1, contador: '2 / 7' },
+    { fondo: 'noche', carrusel: true, ceja: 'PASO 2 · VERIFICACIÓN', titulo: <>Con un correo institucional, el municipio <R>queda verificado solo.</R></>, tam: 88, texto: 'Correos .gob, .gov, .gub o .gouv. Si no, el equipo de Citixen lo revisa.', recorrido: 1, contador: '3 / 7' },
+    { fondo: 'navy', carrusel: true, ceja: 'PASO 3 · CREA UN LUGAR', titulo: <>Una plaza, un centro vecinal, <R>una calle.</R></>, tam: 76, texto: 'Cada Lugar tiene su QR. El plan gratuito incluye hasta 5.', arriba: 190, captura: { src: 'r03/lugares.jpg', zona: [84, 103, 1356, 709] }, contador: '4 / 7' },
+    { fondo: 'claro', carrusel: true, ceja: 'PASO 4 · LOS VECINOS OPINAN', titulo: <>Escanean el QR y <R>dejan su aporte.</R></>, tam: 84, texto: 'Sin crear cuenta y sin dar su nombre.', arriba: 230, telefono: { src: 'r03/formulario.jpg', ancho: 400 }, contador: '5 / 7' },
+    { fondo: 'noche', carrusel: true, ceja: 'PASO 5 · ENTIENDE Y RESPONDE', titulo: <>La IA propone temas; <R>tu equipo los confirma.</R></>, tam: 72, texto: 'Cada hallazgo, con citas textuales.', arriba: 190, captura: { src: 'r03/hallazgo.jpg', zona: [912, 248, 400, 300] }, contador: '6 / 7' },
+    { fondo: 'navy', carrusel: true, ceja: 'EMPIEZA HOY', titulo: <>Prueba la demo o <R>registra tu municipio.</R></>, tam: 100, texto: 'panel.citixen.app', recorrido: 3, extra: <div style={{ marginTop: 40 }}><span style={{ padding: '18px 36px', borderRadius: 999, background: C.coral, color: '#021B4E', fontWeight: 800, fontSize: 34, letterSpacing: 2 }}>GRATIS PARA MUNICIPIOS</span></div>, contador: '7 / 7' },
+  ],
+  mito: [
+    {
+      fondo: 'claro',
+      arriba: 230,
+      extra: (
+        <>
+          <span style={{ padding: '10px 24px', borderRadius: 999, background: '#021B4E', color: C.blanco, fontWeight: 800, fontSize: 28, letterSpacing: 4 }}>MITO</span>
+          <div style={{ marginTop: 26, fontWeight: 900, fontSize: 80, lineHeight: 1.04, letterSpacing: -3, color: 'rgba(2,27,78,0.45)', textDecoration: 'line-through', textDecorationThickness: 6 }}>
+            Participar es votar cada cuatro años.
+          </div>
+          <div style={{ height: 60 }} />
+          <span style={{ padding: '10px 24px', borderRadius: 999, background: C.celeste, color: '#021B4E', fontWeight: 800, fontSize: 28, letterSpacing: 4 }}>REALIDAD</span>
+          <div style={{ marginTop: 26, fontWeight: 900, fontSize: 80, lineHeight: 1.04, letterSpacing: -3 }}>
+            También es opinar sobre tu plaza, tu calle o tu barrio, <R>y saber qué se hizo con eso.</R>
+          </div>
+        </>
+      ),
+    },
+  ],
+};
+
+const Serie: React.FC<{ piezas: Pieza[] }> = ({ piezas }) => {
+  const f = useCurrentFrame();
+  return <Publicacion p={piezas[Math.min(f, piezas.length - 1)]} />;
+};
+
+export const crearSerie = (clave: string): React.FC => {
+  const C1: React.FC = () => <Serie piezas={SEMANA1[clave]} />;
+  return C1;
+};
