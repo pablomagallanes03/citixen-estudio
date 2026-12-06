@@ -369,3 +369,216 @@ export const PortadaR01: React.FC = () => (
     tam={118}
   />
 );
+
+// ───────── Carrusel «Digitalizar trámites no es modernizar el Estado» en el estilo del perfil (6-dic) ─────────
+// Textos aprobados por Pablo; el llamado final va a la demo porque la guía quedó para más adelante.
+
+const tinta = (claro: boolean) => (claro ? '#021B4E' : '#ffffff');
+const borde = (claro: boolean) => (claro ? 'rgba(2,27,78,0.35)' : 'rgba(255,255,255,0.4)');
+
+const CajaF: React.FC<{ claro?: boolean; acento?: boolean; children: React.ReactNode; alto?: number; ancho?: number | string }> = ({ claro = false, acento, children, alto = 110, ancho = '100%' }) => (
+  <div
+    style={{
+      width: ancho,
+      height: alto,
+      borderRadius: 22,
+      border: `3px solid ${acento ? C.celeste : borde(claro)}`,
+      background: acento ? (claro ? 'rgba(60,158,206,0.18)' : 'rgba(60,158,206,0.22)') : claro ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.06)',
+      display: 'flex',
+      alignItems: 'center',
+      padding: '0 26px',
+      fontWeight: 700,
+      fontSize: 30,
+      lineHeight: 1.2,
+      color: tinta(claro),
+      boxSizing: 'border-box',
+    }}
+  >
+    {children}
+  </div>
+);
+
+const DiagramaCaja: React.FC = () => (
+  <div style={{ position: 'relative', marginTop: 60, height: 560 }}>
+    {['Formulario web', 'Chatbot', 'Correo'].map((t, i) => (
+      <div key={t} style={{ position: 'absolute', left: 0, top: i * 140 }}>
+        <CajaF ancho={330} alto={100}>
+          {t}
+        </CajaF>
+      </div>
+    ))}
+    <svg width={936} height={560} style={{ position: 'absolute' }}>
+      {[0, 1, 2].map((i) => (
+        <path key={i} d={`M330 ${50 + i * 140} L 560 190`} stroke="rgba(255,255,255,0.5)" strokeWidth={4} fill="none" />
+      ))}
+      <path d="M760 290 C 760 520, 300 540, 150 470" stroke={C.celeste} strokeWidth={4} strokeDasharray="12 12" fill="none" />
+      <g transform="translate(470 520)">
+        <circle r={28} fill="#0A3D91" stroke={C.celeste} strokeWidth={4} />
+        <path d="M-10 -10 L10 10 M10 -10 L-10 10" stroke={C.celeste} strokeWidth={5} strokeLinecap="round" />
+      </g>
+    </svg>
+    <div
+      style={{
+        position: 'absolute',
+        left: 570,
+        top: 90,
+        width: 366,
+        height: 200,
+        borderRadius: 22,
+        background: '#021B4E',
+        border: '3px solid rgba(255,255,255,0.4)',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: 'rgba(255,255,255,0.8)',
+        fontWeight: 900,
+        fontSize: 70,
+      }}
+    >
+      ¿?<div style={{ fontWeight: 800, fontSize: 22, letterSpacing: 3 }}>CAJA CERRADA</div>
+    </div>
+  </div>
+);
+
+const TablaHoy: React.FC = () => {
+  const filas: [string, string][] = [
+    ['Una encuesta al año', 'Lugares abiertos todo el año, cada uno con su QR'],
+    ['Respuestas que nadie lee', 'La IA propone temas y el equipo los confirma'],
+    ['Conclusiones sin respaldo', 'Cada hallazgo, con citas textuales'],
+    ['Nadie sabe qué pasó', 'Acciones con estado y respuesta a los vecinos'],
+  ];
+  return (
+    <div style={{ marginTop: 44 }}>
+      <div style={{ display: 'flex', fontWeight: 800, fontSize: 22, letterSpacing: 4, marginBottom: 16 }}>
+        <div style={{ width: 380, color: 'rgba(2,27,78,0.6)' }}>HOY</div>
+        <div style={{ color: '#0A3D91' }}>CÓMO DEBERÍA SER</div>
+      </div>
+      {filas.map(([a, b]) => (
+        <div key={a} style={{ display: 'flex', alignItems: 'center', marginBottom: 22 }}>
+          <CajaF claro ancho={330} alto={130}>
+            <span style={{ fontWeight: 600, opacity: 0.75 }}>{a}</span>
+          </CajaF>
+          <svg width={50} height={30} style={{ margin: '0 0 0 0' }}>
+            <path d="M6 15 L40 15 M40 15 l-12 -9 M40 15 l-12 9" stroke="#0A3D91" strokeWidth={4} fill="none" strokeLinecap="round" />
+          </svg>
+          <CajaF claro acento ancho={556} alto={130}>
+            {b}
+          </CajaF>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const Flujo: React.FC = () => {
+  const pasos: [string, string][] = [
+    ['Aporte', 'En el QR del Lugar, sin crear cuenta'],
+    ['Temas', 'La IA propone; el equipo confirma'],
+    ['Hallazgos', 'Con citas textuales de los vecinos'],
+    ['Acción', 'Con estado y seguimiento'],
+    ['Respuesta', 'A quienes participaron'],
+  ];
+  return (
+    <div style={{ marginTop: 44 }}>
+      {pasos.map(([t, d], i) => (
+        <React.Fragment key={t}>
+          <CajaF acento={i === 4} alto={112}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
+              <span style={{ fontWeight: 900, fontSize: 40 }}>{t}</span>
+              <span style={{ fontWeight: 500, fontSize: 27, opacity: 0.8 }}>{d}</span>
+            </div>
+          </CajaF>
+          {i < 4 ? (
+            <svg width={936} height={42}>
+              <path d="M468 4 L468 34 M468 36 l-10 -12 M468 36 l10 -12" stroke="rgba(255,255,255,0.6)" strokeWidth={4} fill="none" strokeLinecap="round" />
+            </svg>
+          ) : null}
+        </React.Fragment>
+      ))}
+    </div>
+  );
+};
+
+const CitasHallazgo: React.FC = () => {
+  const citas = ['«De noche la plaza queda muy oscura»', '«Faltan luces en el sendero»', '«Los faroles están quemados»', '«No se ve nada después de las 8»'];
+  return (
+    <div style={{ position: 'relative', marginTop: 50, height: 640 }}>
+      {citas.map((c, i) => (
+        <div
+          key={c}
+          style={{
+            position: 'absolute',
+            left: (i % 2) * 40,
+            top: i * 92,
+            padding: '14px 24px',
+            borderRadius: 18,
+            background: 'rgba(255,255,255,0.1)',
+            border: '2px solid rgba(255,255,255,0.3)',
+            fontStyle: 'italic',
+            fontWeight: 500,
+            fontSize: 28,
+            color: 'rgba(255,255,255,0.85)',
+            transform: `rotate(${[-1.5, 1, -0.5, 1.5][i]}deg)`,
+          }}
+        >
+          {c}
+        </div>
+      ))}
+      <div style={{ position: 'absolute', left: 520, top: 330, width: 416, padding: 28, borderRadius: 24, background: C.blanco, color: '#021B4E' }}>
+        <div style={{ fontWeight: 800, fontSize: 20, letterSpacing: 3, color: '#0A3D91' }}>HALLAZGO · ILUMINACIÓN</div>
+        <div style={{ fontWeight: 800, fontSize: 32, lineHeight: 1.22, marginTop: 10 }}>Los vecinos señalan que la plaza queda oscura de noche.</div>
+        <div style={{ fontWeight: 600, fontSize: 22, marginTop: 10, opacity: 0.7 }}>Con las citas que lo respaldan</div>
+      </div>
+      <div style={{ position: 'absolute', left: 0, top: 600, fontWeight: 600, fontSize: 22, color: 'rgba(255,255,255,0.55)' }}>Ejemplo ilustrativo</div>
+    </div>
+  );
+};
+
+export const DIGITALIZAR: Pieza[] = [
+  {
+    fondo: 'noche',
+    foto: 'feed/plaza.jpg',
+    carrusel: true,
+    ceja: 'ANÁLISIS',
+    titulo: <>Digitalizar trámites <R>no es modernizar el Estado.</R></>,
+    tam: 104,
+    texto: 'Un municipio moderno se mide por cómo escucha y qué hace con lo que oye.',
+    arriba: 620,
+  },
+  { fondo: 'navy', carrusel: true, ceja: 'EL MODELO DE SIEMPRE', titulo: <>Todo en línea. <R>Y nadie escucha.</R></>, tam: 92, arriba: 190, extra: <DiagramaCaja />, contador: '2 / 7' },
+  { fondo: 'claro', carrusel: true, ceja: '¿QUÉ PROPONEMOS?', titulo: <>Escuchar <R>todo el año.</R></>, tam: 100, arriba: 190, extra: <TablaHoy />, contador: '3 / 7' },
+  { fondo: 'noche', carrusel: true, ceja: 'CÓMO FUNCIONA', titulo: <>Del aporte <R>a la respuesta.</R></>, tam: 96, arriba: 190, extra: <Flujo />, contador: '4 / 7' },
+  { fondo: 'navy', carrusel: true, ceja: '¿PARA QUÉ SIRVE?', titulo: <>Una opinión es una anécdota. <R>Cien opiniones con citas son evidencia.</R></>, tam: 70, arriba: 190, extra: <CitasHallazgo />, contador: '5 / 7' },
+  {
+    fondo: 'claro',
+    carrusel: true,
+    ceja: 'CONCLUSIÓN',
+    titulo: <>Un municipio moderno no es el que más digitaliza. Es el que <R>mejor responde.</R></>,
+    tam: 92,
+    arriba: 260,
+    recorrido: 3,
+    contador: '6 / 7',
+  },
+  {
+    fondo: 'navy',
+    carrusel: true,
+    ceja: 'PARA MUNICIPIOS',
+    titulo: <>¿Trabajas en un municipio? <R>Prueba la demo.</R></>,
+    tam: 96,
+    arriba: 300,
+    texto: 'Un municipio de demostración con datos de prueba, para recorrer Citixen Escucha de punta a punta.',
+    extra: (
+      <div style={{ marginTop: 50 }}>
+        <span style={{ padding: '20px 40px', borderRadius: 999, background: C.coral, color: '#021B4E', fontWeight: 800, fontSize: 40 }}>panel.citixen.app/demo</span>
+      </div>
+    ),
+    recorrido: 3,
+    contador: '7 / 7',
+  },
+];
+
+export const CarruselDigitalizarFeed: React.FC = () => {
+  const f = useCurrentFrame();
+  return <Publicacion p={DIGITALIZAR[Math.min(f, DIGITALIZAR.length - 1)]} />;
+};
