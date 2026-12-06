@@ -1,0 +1,50 @@
+name: Render de pieza
+on:
+  workflow_dispatch:
+    inputs:
+      pieza:
+        description: Identificador de la pieza (por ejemplo r01)
+        required: true
+        default: r01
+      composicion:
+        description: Composición de Remotion
+        required: true
+        default: R01
+      cuadros:
+        description: Cuadros a exportar como imagen para revisión
+        required: false
+        default: 45 300 560 700 790 830 870 895 905 960
+concurrency:
+  group: render-${{ inputs.pieza }}
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Interruptor general
+        run: test ! -f control/DETENIDO || (echo "CAGS detenido" && exit 1)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+      - run: npm ci
+        working-directory: video
+      - name: Descargar tomas
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+        run: node scripts/descargar-fuentes.mjs ${{ inputs.pieza }}
+      - name: Render
+        working-directory: video
+        run: |
+          npx remotion render src/index.ts ${{ inputs.composicion }} ../salida/${{ inputs.pieza }}.mp4 --codec=h264 --crf=18 --audio-bitrate=192k
+          for f in ${{ inputs.cuadros }}; do npx remotion still src/index.ts ${{ inputs.composicion }} ../salida/cuadros/${{ inputs.pieza }}-$f.jpg --frame=$f --scale=0.5 --image-format=jpeg || true; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.pieza }}
+          path: |
+            salida/
+            video/public/${{ inputs.pieza }}/creditos.txt
+          retention-days: 30

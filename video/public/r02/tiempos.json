@@ -1,0 +1,332 @@
+[
+ {
+  "texto": "Imaginen que el uno por ciento de los impuestos de una ciudad lo deciden directamente sus vecinos.",
+  "duracion": 4.598,
+  "palabras": [
+   {
+    "w": "Imaginen",
+    "s": 0.0,
+    "e": 0.56
+   },
+   {
+    "w": "que",
+    "s": 0.56,
+    "e": 0.64
+   },
+   {
+    "w": "el",
+    "s": 0.64,
+    "e": 0.72
+   },
+   {
+    "w": "1",
+    "s": 0.72,
+    "e": 1.28
+   },
+   {
+    "w": "de",
+    "s": 1.28,
+    "e": 1.36
+   },
+   {
+    "w": "los",
+    "s": 1.36,
+    "e": 1.52
+   },
+   {
+    "w": "impuestos",
+    "s": 1.52,
+    "e": 1.92
+   },
+   {
+    "w": "de",
+    "s": 1.92,
+    "e": 2.0
+   },
+   {
+    "w": "una",
+    "s": 2.0,
+    "e": 2.16
+   },
+   {
+    "w": "ciudad",
+    "s": 2.16,
+    "e": 2.56
+   },
+   {
+    "w": "lo",
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "w": "deciden",
+    "s": 2.72,
+    "e": 3.12
+   },
+   {
+    "w": "directamente",
+    "s": 3.12,
+    "e": 3.76
+   },
+   {
+    "w": "sus",
+    "s": 3.76,
+    "e": 4.0
+   },
+   {
+    "w": "vecinos",
+    "s": 4.0,
+    "e": 4.56
+   }
+  ]
+ },
+ {
+  "texto": "Para algunos, es lo más justo que existe: quien paga, decide.",
+  "duracion": 3.483,
+  "palabras": [
+   {
+    "w": "Para",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "algunos",
+    "s": 0.16,
+    "e": 0.64
+   },
+   {
+    "w": "es",
+    "s": 0.72,
+    "e": 0.8
+   },
+   {
+    "w": "lo",
+    "s": 0.8,
+    "e": 0.96
+   },
+   {
+    "w": "más",
+    "s": 0.96,
+    "e": 1.12
+   },
+   {
+    "w": "justo",
+    "s": 1.12,
+    "e": 1.44
+   },
+   {
+    "w": "que",
+    "s": 1.44,
+    "e": 1.52
+   },
+   {
+    "w": "existe",
+    "s": 1.52,
+    "e": 2.08
+   },
+   {
+    "w": "Quien",
+    "s": 2.16,
+    "e": 2.4
+   },
+   {
+    "w": "paga",
+    "s": 2.4,
+    "e": 2.72
+   },
+   {
+    "w": "decide",
+    "s": 2.8,
+    "e": 3.36
+   }
+  ]
+ },
+ {
+  "texto": "Para otros, es un riesgo. Hay decisiones que necesitan técnicos, no votos.",
+  "duracion": 4.412,
+  "palabras": [
+   {
+    "w": "para",
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "w": "otros",
+    "s": 0.24,
+    "e": 0.64
+   },
+   {
+    "w": "es",
+    "s": 0.64,
+    "e": 0.88
+   },
+   {
+    "w": "un",
+    "s": 0.88,
+    "e": 0.96
+   },
+   {
+    "w": "riesgo",
+    "s": 0.96,
+    "e": 1.52
+   },
+   {
+    "w": "Hay",
+    "s": 1.52,
+    "e": 1.68
+   },
+   {
+    "w": "decisiones",
+    "s": 1.68,
+    "e": 2.16
+   },
+   {
+    "w": "que",
+    "s": 2.16,
+    "e": 2.24
+   },
+   {
+    "w": "necesitan",
+    "s": 2.24,
+    "e": 2.88
+   },
+   {
+    "w": "técnicos",
+    "s": 2.88,
+    "e": 3.52
+   },
+   {
+    "w": "no",
+    "s": 3.52,
+    "e": 3.68
+   },
+   {
+    "w": "votos",
+    "s": 3.68,
+    "e": 4.32
+   }
+  ]
+ },
+ {
+  "texto": "Y queda una duda incómoda: ¿participarían todos... o solo los de siempre?",
+  "duracion": 4.319,
+  "palabras": [
+   {
+    "w": "Y",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "queda",
+    "s": 0.16,
+    "e": 0.32
+   },
+   {
+    "w": "una",
+    "s": 0.32,
+    "e": 0.56
+   },
+   {
+    "w": "duda",
+    "s": 0.56,
+    "e": 0.72
+   },
+   {
+    "w": "incómoda",
+    "s": 0.72,
+    "e": 1.44
+   },
+   {
+    "w": "participarían",
+    "s": 1.44,
+    "e": 2.24
+   },
+   {
+    "w": "todos",
+    "s": 2.24,
+    "e": 2.88
+   },
+   {
+    "w": "o",
+    "s": 2.96,
+    "e": 3.12
+   },
+   {
+    "w": "solo",
+    "s": 3.12,
+    "e": 3.36
+   },
+   {
+    "w": "los",
+    "s": 3.36,
+    "e": 3.52
+   },
+   {
+    "w": "de",
+    "s": 3.52,
+    "e": 3.6
+   },
+   {
+    "w": "siempre",
+    "s": 3.6,
+    "e": 4.16
+   }
+  ]
+ },
+ {
+  "texto": "¿Ustedes dejarían que los vecinos decidan ese uno por ciento?",
+  "duracion": 3.251,
+  "palabras": [
+   {
+    "w": "Ustedes",
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "w": "dejarían",
+    "s": 0.32,
+    "e": 0.72
+   },
+   {
+    "w": "que",
+    "s": 0.72,
+    "e": 0.8
+   },
+   {
+    "w": "los",
+    "s": 0.8,
+    "e": 0.96
+   },
+   {
+    "w": "vecinos",
+    "s": 0.96,
+    "e": 1.36
+   },
+   {
+    "w": "decidan",
+    "s": 1.36,
+    "e": 1.76
+   },
+   {
+    "w": "ese",
+    "s": 1.76,
+    "e": 2.08
+   },
+   {
+    "w": "uno",
+    "s": 2.08,
+    "e": 2.32
+   },
+   {
+    "w": "por",
+    "s": 2.32,
+    "e": 2.48
+   },
+   {
+    "w": "ciento",
+    "s": 2.48,
+    "e": 3.04
+   }
+  ]
+ }
+]

@@ -1,0 +1,11 @@
+{
+  "proveedor": "fish.audio",
+  "modelo": "s2-pro",
+  "aprobadas_por_pablo": "2026-12-06",
+  "regla_guion": "Acento argentino con guiones sin segunda persona (tercera persona o «ustedes»). Sin voseo ni tuteo en la locución. El texto en pantalla sigue en español neutro.",
+  "voces": [
+    { "id": "be47ebe7ff874b799e44865381985978", "alias": "argentino-informativo", "genero": "masculina", "uso": "alterna" },
+    { "id": "8430c634564043c4a97e3828f5079baa", "alias": "argentina-mujer", "genero": "femenina", "uso": "alterna" }
+  ],
+  "alternancia": "Se alternan por pieza. El Director mide si alguna rinde mejor y ajusta la proporción."
+}

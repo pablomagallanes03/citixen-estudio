@@ -1,0 +1,18 @@
+{
+  "fuente": "Pixabay Music (Licencia de contenido de Pixabay: uso comercial, sin atribución obligatoria). Solo pistas SIN registro de Content ID.",
+  "pistas": {
+    "dramatica-documental": {"id": 136824, "autor": "_Music_for_Creators_", "nombre": "Best Dramatic Music", "src": "2023/01/27/audio_e649bbdf58.mp3", "uso": "historia, reflexión"},
+    "piano-documental": {"id": 339404, "autor": "YuraSoop", "nombre": "Beautiful Documentary Piano", "src": "2025/05/10/audio_d3f5aea7ae.mp3", "uso": "historia, filosofía"},
+    "emotiva": {"id": 644709, "autor": "MiroMaxMusic", "nombre": "Emotional", "src": "2026/12/01/audio_9f9943e9aa.mp3", "uso": "historia, comunidad"},
+    "sinfonica": {"id": 637830, "autor": "MiroMaxMusic", "nombre": "Classical Symphony", "src": "2026/11/16/audio_064be09ddb.mp3", "uso": "historia"},
+    "epica-corta": {"id": 636358, "autor": "Alex_Besss", "nombre": "The Epic Dramatic Movie Score Short", "src": "2026/11/13/audio_e3636e719a.mp3", "uso": "cierre, impacto"},
+    "suspenso": {"id": 636375, "autor": "Alex_Besss", "nombre": "Suspense Short", "src": "2026/11/13/audio_c844283705.mp3", "uso": "debate"},
+    "tension-hibrida": {"id": 643334, "autor": "CloudSystem", "nombre": "Lost Galaxy (Tense Hybrid)", "src": "2026/11/28/audio_1983b24d8d.mp3", "uso": "debate"},
+    "electronica-cine": {"id": 641826, "autor": "331music", "nombre": "Cinematic Electronic Music", "src": "2026/11/25/audio_7d3857d42a.mp3", "uso": "producto"},
+    "corporativa-optimista": {"id": 631550, "autor": "alexrockbeat", "nombre": "Upbeat Corporate Optimistic Strategy", "src": "2026/11/04/audio_734e4263c1.mp3", "uso": "producto, comercial"},
+    "tecnologia": {"id": 636611, "autor": "MiroMaxMusic", "nombre": "Business Technology", "src": "2026/11/13/audio_222bdbea04.mp3", "uso": "producto"},
+    "noticias": {"id": 639615, "autor": "AtlasAudio", "nombre": "Breaking News", "src": "2026/11/19/audio_b2fdfbc43e.mp3", "uso": "dato, actualidad"},
+    "serendipia": {"id": 635081, "autor": "PurrpleCat", "nombre": "Serendipity", "src": "2026/11/11/audio_20f962ce0a.mp3", "uso": "educativo"},
+    "dia-largo": {"id": 518602, "autor": "PurrpleCat", "nombre": "Long Day", "src": "2026/04/24/audio_c8a99a93d5.mp3", "uso": "filosofía, calma"}
+  }
+}

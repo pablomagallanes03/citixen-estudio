@@ -1,0 +1,459 @@
+[
+ {
+  "texto": "En mil novecientos ochenta y nueve, una ciudad hizo algo impensado.",
+  "duracion": 3.483,
+  "palabras": [
+   {
+    "w": "En",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "1989",
+    "s": 0.16,
+    "e": 1.76
+   },
+   {
+    "w": "una",
+    "s": 1.76,
+    "e": 1.92
+   },
+   {
+    "w": "ciudad",
+    "s": 1.92,
+    "e": 2.32
+   },
+   {
+    "w": "hizo",
+    "s": 2.32,
+    "e": 2.56
+   },
+   {
+    "w": "algo",
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "w": "impensado",
+    "s": 2.72,
+    "e": 3.36
+   }
+  ]
+ },
+ {
+  "texto": "Porto Alegre, en el sur de Brasil, les preguntó a sus vecinos en qué gastar el presupuesto público.",
+  "duracion": 4.87625,
+  "palabras": [
+   {
+    "w": "Porto",
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "w": "Alegre",
+    "s": 0.24,
+    "e": 0.64
+   },
+   {
+    "w": "en",
+    "s": 0.64,
+    "e": 0.72
+   },
+   {
+    "w": "el",
+    "s": 0.72,
+    "e": 0.8
+   },
+   {
+    "w": "sur",
+    "s": 0.8,
+    "e": 1.04
+   },
+   {
+    "w": "de",
+    "s": 1.04,
+    "e": 1.12
+   },
+   {
+    "w": "Brasil",
+    "s": 1.12,
+    "e": 1.6
+   },
+   {
+    "w": "les",
+    "s": 1.6,
+    "e": 1.68
+   },
+   {
+    "w": "preguntó",
+    "s": 1.68,
+    "e": 2.08
+   },
+   {
+    "w": "a",
+    "s": 2.08,
+    "e": 2.08
+   },
+   {
+    "w": "sus",
+    "s": 2.08,
+    "e": 2.24
+   },
+   {
+    "w": "vecinos",
+    "s": 2.24,
+    "e": 2.72
+   },
+   {
+    "w": "en",
+    "s": 2.8,
+    "e": 2.96
+   },
+   {
+    "w": "qué",
+    "s": 2.96,
+    "e": 3.12
+   },
+   {
+    "w": "gastar",
+    "s": 3.12,
+    "e": 3.52
+   },
+   {
+    "w": "el",
+    "s": 3.52,
+    "e": 3.6
+   },
+   {
+    "w": "presupuesto",
+    "s": 3.6,
+    "e": 4.24
+   },
+   {
+    "w": "público",
+    "s": 4.24,
+    "e": 4.8
+   }
+  ]
+ },
+ {
+  "texto": "Miles de personas comenzaron a reunirse, barrio por barrio, para decidir.",
+  "duracion": 3.808125,
+  "palabras": [
+   {
+    "w": "Miles",
+    "s": 0.0,
+    "e": 0.32
+   },
+   {
+    "w": "de",
+    "s": 0.32,
+    "e": 0.4
+   },
+   {
+    "w": "personas",
+    "s": 0.4,
+    "e": 0.8
+   },
+   {
+    "w": "comenzaron",
+    "s": 0.8,
+    "e": 1.36
+   },
+   {
+    "w": "a",
+    "s": 1.36,
+    "e": 1.44
+   },
+   {
+    "w": "reunirse",
+    "s": 1.44,
+    "e": 2.08
+   },
+   {
+    "w": "barrio",
+    "s": 2.08,
+    "e": 2.56
+   },
+   {
+    "w": "por",
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "w": "barrio",
+    "s": 2.72,
+    "e": 3.04
+   },
+   {
+    "w": "para",
+    "s": 3.04,
+    "e": 3.2
+   },
+   {
+    "w": "decidir",
+    "s": 3.2,
+    "e": 3.76
+   }
+  ]
+ },
+ {
+  "texto": "Por primera vez, las prioridades de los barrios marcaban dónde se invertía.",
+  "duracion": 3.390125,
+  "palabras": [
+   {
+    "w": "Por",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "primera",
+    "s": 0.16,
+    "e": 0.48
+   },
+   {
+    "w": "vez",
+    "s": 0.48,
+    "e": 0.64
+   },
+   {
+    "w": "las",
+    "s": 0.64,
+    "e": 0.8
+   },
+   {
+    "w": "prioridades",
+    "s": 0.8,
+    "e": 1.28
+   },
+   {
+    "w": "de",
+    "s": 1.28,
+    "e": 1.36
+   },
+   {
+    "w": "los",
+    "s": 1.36,
+    "e": 1.52
+   },
+   {
+    "w": "barrios",
+    "s": 1.52,
+    "e": 1.84
+   },
+   {
+    "w": "marcaban",
+    "s": 1.84,
+    "e": 2.4
+   },
+   {
+    "w": "dónde",
+    "s": 2.4,
+    "e": 2.72
+   },
+   {
+    "w": "se",
+    "s": 2.72,
+    "e": 2.8
+   },
+   {
+    "w": "invertía",
+    "s": 2.8,
+    "e": 3.28
+   }
+  ]
+ },
+ {
+  "texto": "La idea cruzó fronteras: hoy, miles de ciudades del mundo usan presupuestos participativos.",
+  "duracion": 4.87625,
+  "palabras": [
+   {
+    "w": "La",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "idea",
+    "s": 0.16,
+    "e": 0.48
+   },
+   {
+    "w": "cruzó",
+    "s": 0.48,
+    "e": 0.8
+   },
+   {
+    "w": "fronteras",
+    "s": 0.8,
+    "e": 1.44
+   },
+   {
+    "w": "Hoy",
+    "s": 1.52,
+    "e": 1.84
+   },
+   {
+    "w": "miles",
+    "s": 1.84,
+    "e": 2.16
+   },
+   {
+    "w": "de",
+    "s": 2.16,
+    "e": 2.24
+   },
+   {
+    "w": "ciudades",
+    "s": 2.24,
+    "e": 2.64
+   },
+   {
+    "w": "del",
+    "s": 2.64,
+    "e": 2.72
+   },
+   {
+    "w": "mundo",
+    "s": 2.72,
+    "e": 3.12
+   },
+   {
+    "w": "usan",
+    "s": 3.2,
+    "e": 3.44
+   },
+   {
+    "w": "presupuestos",
+    "s": 3.44,
+    "e": 4.0
+   },
+   {
+    "w": "participativos",
+    "s": 4.0,
+    "e": 4.8
+   }
+  ]
+ },
+ {
+  "texto": "Pero el modelo tenía un límite. Una votación al año... y después, silencio.",
+  "duracion": 4.1331875,
+  "palabras": [
+   {
+    "w": "Pero",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "el",
+    "s": 0.16,
+    "e": 0.16
+   },
+   {
+    "w": "modelo",
+    "s": 0.16,
+    "e": 0.56
+   },
+   {
+    "w": "tenía",
+    "s": 0.56,
+    "e": 0.8
+   },
+   {
+    "w": "un",
+    "s": 0.8,
+    "e": 0.96
+   },
+   {
+    "w": "límite",
+    "s": 0.96,
+    "e": 1.44
+   },
+   {
+    "w": "una",
+    "s": 1.44,
+    "e": 1.68
+   },
+   {
+    "w": "votación",
+    "s": 1.68,
+    "e": 2.08
+   },
+   {
+    "w": "al",
+    "s": 2.08,
+    "e": 2.24
+   },
+   {
+    "w": "año",
+    "s": 2.24,
+    "e": 2.72
+   },
+   {
+    "w": "y",
+    "s": 2.8,
+    "e": 2.96
+   },
+   {
+    "w": "después",
+    "s": 2.96,
+    "e": 3.36
+   },
+   {
+    "w": "silencio",
+    "s": 3.44,
+    "e": 4.0
+   }
+  ]
+ },
+ {
+  "texto": "¿Y si los vecinos pudieran decidir todo el año?",
+  "duracion": 3.251,
+  "palabras": [
+   {
+    "w": "Y",
+    "s": 0.0,
+    "e": 0.08
+   },
+   {
+    "w": "si",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "w": "los",
+    "s": 0.24,
+    "e": 0.4
+   },
+   {
+    "w": "vecinos",
+    "s": 0.4,
+    "e": 0.8
+   },
+   {
+    "w": "pudieran",
+    "s": 0.8,
+    "e": 1.28
+   },
+   {
+    "w": "decidir",
+    "s": 1.28,
+    "e": 1.84
+   },
+   {
+    "w": "todo",
+    "s": 2.4,
+    "e": 2.64
+   },
+   {
+    "w": "el",
+    "s": 2.64,
+    "e": 2.72
+   },
+   {
+    "w": "año",
+    "s": 2.72,
+    "e": 3.12
+   }
+  ]
+ }
+]
