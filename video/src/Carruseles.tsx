@@ -9,7 +9,7 @@ import { LogoCitixen } from './logo';
 export const ANCHO_C = 1080;
 export const ALTO_C = 1350;
 
-type Lamina = {
+export type Lamina = {
   sobre?: string; // línea superior en celeste
   titulo?: React.ReactNode;
   texto?: React.ReactNode;
@@ -21,7 +21,7 @@ type Lamina = {
   extra?: React.ReactNode;
 };
 
-const Marco: React.FC<{ l: Lamina; n: number; total: number }> = ({ l, n, total }) => (
+export const Marco: React.FC<{ l: Lamina; n: number; total: number }> = ({ l, n, total }) => (
   <AbsoluteFill style={{ background: 'linear-gradient(180deg, #021B4E 0%, #032C7A 75%, #0A3D91 100%)', fontFamily, color: C.blanco }}>
     <div style={{ position: 'absolute', left: 90, right: 90, top: 90, bottom: 170, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
       {l.sobre ? <div style={{ fontWeight: 700, fontSize: 30, letterSpacing: 6, color: C.celeste }}>{l.sobre}</div> : null}
@@ -37,9 +37,11 @@ const Marco: React.FC<{ l: Lamina; n: number; total: number }> = ({ l, n, total 
       {l.extra}
     </div>
     {l.pie ? <div style={{ position: 'absolute', left: 90, bottom: 80, fontWeight: 700, fontSize: 34 }}>{l.pie}</div> : null}
-    <div style={{ position: 'absolute', right: 90, bottom: 60, fontWeight: 700, fontSize: 24, letterSpacing: 3, color: 'rgba(255,255,255,0.5)' }}>
-      {n} / {total}
-    </div>
+    {total > 1 ? (
+      <div style={{ position: 'absolute', right: 90, bottom: 60, fontWeight: 700, fontSize: 24, letterSpacing: 3, color: 'rgba(255,255,255,0.5)' }}>
+        {n} / {total}
+      </div>
+    ) : null}
   </AbsoluteFill>
 );
 
@@ -72,8 +74,8 @@ const Captura: React.FC<{ src: string; zona: [number, number, number, number]; a
   );
 };
 
-const Coral: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: C.coral }}>{children}</span>;
-const Celeste: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: C.celeste }}>{children}</span>;
+export const Coral: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: C.coral }}>{children}</span>;
+export const Celeste: React.FC<{ children: React.ReactNode }> = ({ children }) => <span style={{ color: C.celeste }}>{children}</span>;
 
 const Meses: React.FC = () => (
   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 18, marginTop: 50, width: 900 }}>
