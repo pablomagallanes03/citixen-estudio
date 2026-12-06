@@ -15,12 +15,13 @@ const T = {
   oscura: [0, 3.0],
   qr: [3.0, 6.2],
   escribe: [6.2, 9.6],
-  llega: [9.6, 12.8],
-  junta: [12.8, 16.6],
-  decide: [16.6, 20.0],
-  obra: [20.0, 23.0],
-  feliz: [23.0, 26.4],
-  cierre: [26.4, 30.0],
+  mapa: [9.6, 13.6],
+  ilumina: [13.6, 17.4],
+  decide: [17.4, 21.0],
+  obra: [21.0, 23.8],
+  vecino: [23.8, 27.8],
+  plaza: [27.8, 30.0],
+  cierre: [30.0, 33.4],
 } as const;
 export const DURACION_R05 = Math.round(T.cierre[1] * FPS);
 
@@ -175,29 +176,52 @@ const S2: React.FC = () => {
   );
 };
 
-// 3 · El formulario real que se escribe solo
+// Cursor que se mueve hasta un punto y hace clic (coordenadas de la tarjeta, en píxeles).
+const Cursor: React.FC<{ desde: [number, number]; hasta: [number, number]; t0: number; t1: number }> = ({ desde, hasta, t0, t1 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  if (t < t0 - 0.2) return null;
+  const k = interpolate(t, [t0, t1], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => 1 - Math.pow(1 - x, 3) });
+  const x = desde[0] + (hasta[0] - desde[0]) * k;
+  const y = desde[1] + (hasta[1] - desde[1]) * k;
+  const dc = t - (t1 + 0.1);
+  const onda = dc > 0 && dc < 0.6 ? dc / 0.6 : 0;
+  const pulsa = dc > 0 && dc < 0.15 ? 0.85 : 1;
+  return (
+    <>
+      {onda > 0 ? (
+        <div style={{ position: 'absolute', left: hasta[0] - 70 * onda, top: hasta[1] - 70 * onda, width: 140 * onda, height: 140 * onda, borderRadius: '50%', border: `5px solid ${C.coral}`, opacity: 1 - onda }} />
+      ) : null}
+      <svg width={64} height={64} viewBox="0 0 24 24" style={{ position: 'absolute', left: x - 6, top: y - 4, transform: `scale(${pulsa})`, filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.45))' }}>
+        <path d="M4 2 L4 20 L9 15 L12.5 22 L15.5 20.5 L12 13.5 L19 13.5 Z" fill="#fff" stroke="#021B4E" strokeWidth={1.4} strokeLinejoin="round" />
+      </svg>
+    </>
+  );
+};
+
+const Anillo: React.FC<{ x: number; y: number; w: number; h: number; desde: number; color?: string }> = ({ x, y, w, h, desde, color = C.celeste }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const a = spring({ frame: frame - Math.round(desde * fps), fps, config: { damping: 12 } });
+  return <div style={{ position: 'absolute', left: x - 8, top: y - 8, width: w + 16, height: h + 16, borderRadius: 14, border: `5px solid ${color}`, opacity: a, transform: `scale(${1.15 - 0.15 * a})` }} />;
+};
+
+// 3 · El formulario real de la plaza (sin la línea con el nombre del municipio), que se escribe solo
 const S3: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const escribe = interpolate(frame / fps, [0.6, 2.4], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const alto = 900;
-  const ancho = 590 * (alto / 680);
+  const ancho = 700;
+  const e = ancho / 590;
+  const alto = 578 * e;
   return (
     <Fondo>
       <RotuloDemo />
-      <div style={{ position: 'absolute', left: (1080 - ancho - 36) / 2, top: 640, width: ancho + 36, height: alto + 36, borderRadius: 64, background: '#0b1020', padding: 18, boxShadow: '0 30px 80px rgba(0,0,0,0.5)' }}>
+      <div style={{ position: 'absolute', left: (1080 - 60 - ancho - 36) / 2, top: 640, width: ancho + 36, height: alto + 36, borderRadius: 64, background: '#0b1020', padding: 18, boxShadow: '0 30px 80px rgba(0,0,0,0.5)' }}>
         <div style={{ position: 'relative', width: ancho, height: alto, borderRadius: 48, overflow: 'hidden', background: '#fff' }}>
-          <Img src={staticFile('r03/formulario.jpg')} style={{ width: ancho, height: alto, objectFit: 'cover', objectPosition: 'top' }} />
-          <div
-            style={{
-              position: 'absolute',
-              left: (470 - 425) * (ancho / 590) + escribe * 500 * (ancho / 590),
-              top: (285 - 64) * (alto / 680),
-              width: 520 * (ancho / 590),
-              height: 50 * (alto / 680),
-              background: '#fff',
-            }}
-          />
+          <Img src={staticFile('r05/formulario-plaza.jpg')} style={{ position: 'absolute', left: -425 * e, top: -152 * e, width: 1440 * e, maxWidth: 'none' }} />
+          <div style={{ position: 'absolute', left: (470 - 425) * e + escribe * 500 * e, top: (282 - 152) * e, width: 520 * e, height: 30 * e, background: '#fff' }} />
         </div>
       </div>
       <Titular antes="Escribe lo que pasa." resalte="Sin crear cuenta." tam={80} top={330} />
@@ -205,87 +229,62 @@ const S3: React.FC = () => {
   );
 };
 
-// 4 · Llega al panel
+// 4 · El mapa de Lugares: se acerca a la plaza y el cursor la abre
 const S4: React.FC = () => (
   <Fondo>
     <RotuloDemo />
-    <Pantalla src="r03/llegada.jpg" desde={[0, 0, 1440, 812]} hasta={[852, 350, 460, 450]} t0={0.3} t1={1.8} top={640} ancho={940} alto={900} />
-    <Titular antes="El aporte" resalte="llega al municipio." tam={84} top={330} />
+    <Pantalla
+      src="r05/mapa.jpg"
+      desde={[84, 172, 1356, 640]}
+      hasta={[690, 420, 420, 330]}
+      t0={0.3}
+      t1={2.0}
+      top={640}
+      ancho={940}
+      alto={740}
+      encima={(escala, z) => <Cursor desde={[860, 720]} hasta={[(893 - z[0]) * escala, (575 - z[1]) * escala]} t0={2.1} t1={2.8} />}
+    />
+    <Titular antes="El aporte llega al municipio," resalte="a su mapa de Lugares." tam={74} top={300} />
   </Fondo>
 );
 
-// 5 · Citixen junta y propone; el equipo confirma
-const S5: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const clic = spring({ frame: frame - Math.round(2.4 * fps), fps, config: { damping: 12 } });
-  return (
-    <Fondo>
-      <RotuloDemo />
-      <Pantalla
-        src="r03/hallazgo.jpg"
-        desde={[912, 250, 400, 420]}
-        top={700}
-        ancho={940}
-        alto={900}
-        encima={(escala, z) => (
-          <div
-            style={{
-              position: 'absolute',
-              left: (952 - z[0]) * escala - 8,
-              top: (604 - z[1]) * escala - 8,
-              width: 166 * escala + 16,
-              height: 34 * escala + 16,
-              borderRadius: 16,
-              border: `5px solid ${C.celeste}`,
-              opacity: clic,
-              transform: `scale(${1.2 - 0.2 * clic})`,
-            }}
-          />
-        )}
-      />
-      <Titular antes="Citixen junta los aportes y propone el tema." resalte="El equipo lo confirma." tam={66} top={300} />
-    </Fondo>
-  );
-};
+// 5 · Filtro «Iluminación»: cada Lugar muestra cuántas veces se habla del tema; la plaza encabeza con 15
+const S5: React.FC = () => (
+  <Fondo>
+    <RotuloDemo />
+    <Pantalla src="r05/mapa-iluminacion.jpg" desde={[1098, 186, 330, 34]} top={600} ancho={620} alto={64} />
+    <Pantalla
+      src="r05/mapa-iluminacion.jpg"
+      desde={[690, 420, 420, 330]}
+      top={700}
+      ancho={940}
+      alto={740}
+      encima={(escala, z) => <Anillo x={(902 - z[0]) * escala} y={(550 - z[1]) * escala} w={24 * escala} h={22 * escala} desde={0.9} color={C.coral} />}
+    />
+    <Titular antes="Citixen junta los aportes:" resalte="lo que más se repite es la iluminación." tam={68} top={290} />
+  </Fondo>
+);
 
-// 6 · El municipio decide y registra la acción (tablero real; se destaca «Recambio de luminarias LED en la plaza»)
-const S6: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const marca = spring({ frame: frame - Math.round(1.9 * fps), fps, config: { damping: 12 } });
-  return (
-    <Fondo>
-      <RotuloDemo />
-      <Pantalla
-        src="r03/acciones.jpg"
-        desde={[430, 215, 560, 420]}
-        hasta={[760, 215, 560, 420]}
-        t0={0.5}
-        t1={1.7}
-        top={700}
-        ancho={940}
-        alto={760}
-        encima={(escala, z) => (
-          <div
-            style={{
-              position: 'absolute',
-              left: (778 - z[0]) * escala - 6,
-              top: (448 - z[1]) * escala - 6,
-              width: 298 * escala + 12,
-              height: 58 * escala + 12,
-              borderRadius: 14,
-              border: `5px solid ${C.coral}`,
-              opacity: marca,
-              transform: `scale(${1.15 - 0.15 * marca})`,
-            }}
-          />
-        )}
-      />
-      <Titular antes="El municipio decide qué hacer" resalte="y lo registra." tam={72} top={300} />
-    </Fondo>
-  );
-};
+// 6 · La ficha de la plaza: el tema y la acción registrada
+const S6: React.FC = () => (
+  <Fondo>
+    <RotuloDemo />
+    <Pantalla
+      src="r05/ficha-temas.jpg"
+      desde={[930, 318, 500, 280]}
+      top={640}
+      ancho={940}
+      alto={526}
+      encima={(escala, z) => (
+        <>
+          <Anillo x={(940 - z[0]) * escala} y={(342 - z[1]) * escala} w={476 * escala} h={34 * escala} desde={0.5} />
+          <Anillo x={(940 - z[0]) * escala} y={(546 - z[1]) * escala} w={476 * escala} h={22 * escala} desde={1.7} color={C.coral} />
+        </>
+      )}
+    />
+    <Titular antes="El municipio decide qué hacer" resalte="y lo registra." tam={72} top={300} />
+  </Fondo>
+);
 
 // 7 · La obra
 const S7: React.FC = () => (
@@ -296,26 +295,33 @@ const S7: React.FC = () => (
   </AbsoluteFill>
 );
 
-// 8 · La plaza iluminada y la gente disfrutándola
+// 8 · Lo que ve el vecino en la página pública de su plaza: la obra en ejecución y la novedad
 const S8: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const corte = Math.round(1.7 * fps);
-  const enciende = interpolate(frame, [6, 16], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const nov = spring({ frame: frame - Math.round(1.5 * fps), fps, config: { damping: 14 } });
   return (
-    <AbsoluteFill>
-      {frame < corte ? (
-        <Fondo>
-          <Plaza luz={enciende} />
-        </Fondo>
-      ) : (
-        <Sequence from={corte}>
-          <FondoVideo src="r05/vecinos.mp4" desde={3} zoom={[1.04, 1.1]} oscuro={0.25} />
-          <Oscuridad />
-        </Sequence>
-      )}
-      <Titular antes="Y cada vecino ve" resalte="qué se hizo con lo que dijo." tam={80} />
-    </AbsoluteFill>
+    <Fondo>
+      <RotuloDemo />
+      <Pantalla src="r05/publico-obra.jpg" desde={[330, 400, 790, 232]} top={620} ancho={940} alto={276} />
+      <div style={{ position: 'absolute', left: 0, top: 960 + (1 - nov) * 60, width: 1080, opacity: nov }}>
+        <div style={{ position: 'absolute', left: 40, top: -20, fontFamily, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: C.celeste }}>NOVEDAD</div>
+        <Pantalla src="r05/publico-historial.jpg" desde={[330, 405, 790, 70]} top={20} ancho={940} alto={84} />
+      </div>
+      <Titular antes="Y cada vecino lo ve" resalte="en la página de su plaza." tam={76} top={300} />
+    </Fondo>
+  );
+};
+
+// 9 · La misma plaza, ahora iluminada
+const S9b: React.FC = () => {
+  const frame = useCurrentFrame();
+  const enciende = interpolate(frame, [4, 14], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <Fondo>
+      <Plaza luz={enciende} />
+      <Titular antes="La plaza," resalte="iluminada." tam={100} />
+    </Fondo>
   );
 };
 
@@ -360,12 +366,12 @@ export const R05: React.FC = () => (
     <Escena t={T.oscura}><S1 /></Escena>
     <Escena t={T.qr}><S2 /></Escena>
     <Escena t={T.escribe}><S3 /></Escena>
-    <Escena t={T.llega}><S4 /></Escena>
-    <Escena t={T.junta}><S5 /></Escena>
+    <Escena t={T.mapa}><S4 /></Escena>
+    <Escena t={T.ilumina}><S5 /></Escena>
     <Escena t={T.decide}><S6 /></Escena>
     <Escena t={T.obra}><S7 /></Escena>
-    <Escena t={T.feliz}><S8 /></Escena>
+    <Escena t={T.vecino}><S8 /></Escena>
+    <Escena t={T.plaza}><S9b /></Escena>
     <Escena t={T.cierre}><S9 /></Escena>
   </AbsoluteFill>
 );
-
