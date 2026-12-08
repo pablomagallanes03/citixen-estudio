@@ -387,21 +387,13 @@ const S8: React.FC = () => {
   );
 };
 
-// 9 · La plaza iluminada (la misma luminaria, ahora encendida) y gente que la disfruta.
+// 9 · La plaza iluminada: plaza de noche con faroles encendidos y gente (Pablo pidió una toma que se vea iluminada, 8-dic).
 const S9: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const corte = Math.round(1.4 * fps);
-  const enciende = interpolate(frame, [2, 12], [0.38, 1.1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const enciende = interpolate(frame, [0, 14], [0.4, 1.08], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   return (
     <AbsoluteFill>
-      {frame < corte ? (
-        <Toma src="r06/luminaria.mp4" desde={2} brillo={enciende} zoom={[1.12, 1.16]} />
-      ) : (
-        <Sequence from={corte}>
-          <Toma src="r06/fuente.mp4" desde={0.3} zoom={[1.04, 1.1]} />
-        </Sequence>
-      )}
+      <Toma src="r06/plaza-iluminada.mp4" desde={0.2} brillo={enciende} zoom={[1.04, 1.1]} />
       <Titular antes="La plaza," resalte="iluminada." tam={100} />
     </AbsoluteFill>
   );
