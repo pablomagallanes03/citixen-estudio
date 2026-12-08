@@ -1,7 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { C, fontFamily, FPS } from './marca';
-import { Entrada } from './componentes';
 import { Fondo } from './plantilla';
 import { LogoCitixen } from './logo';
 import { QR } from './R03';
@@ -11,25 +10,33 @@ import { R } from './Feed';
 // ciudad, e ilustraciones animadas del producto (más claras que las capturas). Sin locución. Sujeto: Citixen, no la IA.
 
 const T = {
-  oscura: [0, 3.0],
-  escanea: [3.0, 6.4],
-  escribe: [6.4, 9.8],
-  llega: [9.8, 13.4],
-  junta: [13.4, 17.0],
-  decide: [17.0, 20.4],
-  obra: [20.4, 23.2],
-  vecino: [23.2, 26.8],
-  iluminada: [26.8, 29.8],
-  cierre: [29.8, 33.2],
+  oscura: [0, 3.4],
+  escanea: [3.4, 7.4],
+  escribe: [7.4, 11.3],
+  llega: [11.3, 15.3],
+  junta: [15.3, 19.5],
+  decide: [19.5, 23.4],
+  obra: [23.4, 26.6],
+  vecino: [26.6, 30.8],
+  iluminada: [30.8, 34.2],
+  cierre: [34.2, 38.0],
 } as const;
 export const DURACION_R06 = Math.round(T.cierre[1] * FPS);
 
 const volumenMusica = (f: number) =>
   interpolate(f / FPS, [0, 0.6, T.cierre[1] - 1.5, T.cierre[1]], [0, 0.55, 0.55, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
+// Entrada suave: fundido de 12 cuadros y un leve acercamiento (Pablo pidió transiciones más lentas, 8-dic).
+const EntradaSuave: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const frame = useCurrentFrame();
+  const o = interpolate(frame, [0, 12], [0, 1], { extrapolateRight: 'clamp' });
+  const z = interpolate(frame, [0, 18], [1.03, 1], { extrapolateRight: 'clamp' });
+  return <AbsoluteFill style={{ opacity: o, transform: `scale(${z})` }}>{children}</AbsoluteFill>;
+};
+
 const Escena: React.FC<{ t: readonly [number, number]; children: React.ReactNode }> = ({ t, children }) => (
-  <Sequence from={Math.round(t[0] * FPS)} durationInFrames={Math.round((t[1] - t[0]) * FPS)}>
-    <Entrada>{children}</Entrada>
+  <Sequence from={Math.round(t[0] * FPS)} durationInFrames={Math.round((t[1] - t[0]) * FPS) + 12}>
+    <EntradaSuave>{children}</EntradaSuave>
   </Sequence>
 );
 
@@ -37,11 +44,11 @@ const Titular: React.FC<{ antes: string; resalte?: string; top?: number; tam?: n
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const palabras = antes.split(' ').filter(Boolean);
-  const caja = spring({ frame: frame - 4 - palabras.length * 3, fps, config: { damping: 14, stiffness: 150 } });
+  const caja = spring({ frame: frame - 8 - palabras.length * 4, fps, config: { damping: 16, stiffness: 110 } });
   return (
     <div style={{ position: 'absolute', left: 72, right: 150, top, fontFamily, fontWeight: 900, fontSize: tam, lineHeight: 1.1, letterSpacing: -tam * 0.04, color: C.blanco, textShadow: '0 6px 30px rgba(2,27,78,0.7)' }}>
       {palabras.map((w, k) => {
-        const a = spring({ frame: frame - 4 - k * 3, fps, config: { damping: 14, stiffness: 170 } });
+        const a = spring({ frame: frame - 8 - k * 4, fps, config: { damping: 16, stiffness: 120 } });
         return (
           <span key={k} style={{ display: 'inline-block', marginRight: tam * 0.24, opacity: a, transform: `translateY(${(1 - a) * 24}px)` }}>
             {w}
@@ -98,7 +105,7 @@ const S1: React.FC = () => {
 const S2: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const corte = Math.round(1.6 * fps);
+  const corte = Math.round(1.8 * fps);
   const t = (frame - corte) / fps;
   const leido = t > 1.0;
   const ok = spring({ frame: frame - corte - Math.round(1.0 * fps), fps, config: { damping: 13 } });
@@ -405,7 +412,7 @@ const S10: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const a = spring({ frame: frame - 2, fps, config: { damping: 16 } });
-  const fin = spring({ frame: frame - 30, fps, config: { damping: 18 } });
+  const fin = spring({ frame: frame - 60, fps, config: { damping: 18 } });
   return (
     <Fondo>
       <div style={{ position: 'absolute', top: 500, width: 1080 - 60, display: 'flex', justifyContent: 'center', opacity: a, transform: `scale(${0.85 + a * 0.15})` }}>
@@ -416,10 +423,23 @@ const S10: React.FC = () => {
         <line x1={160} y1={960} x2={880} y2={960} stroke="rgba(255,255,255,0.3)" strokeWidth={4} strokeDasharray="12 14" />
       </svg>
       {['ESCUCHAR', 'ENTENDER', 'RESPONDER'].map((p, i) => {
-        const s = spring({ frame: frame - 10 - i * 6, fps, config: { damping: 12 } });
+        const s2 = spring({ frame: frame - 10 - i * 6, fps, config: { damping: 12 } });
+        const lleno = spring({ frame: frame - 26 - i * 10, fps, config: { damping: 14 } });
+        const icono = lleno > 0.5 ? '#021B4E' : '#fff';
         return (
-          <div key={p} style={{ position: 'absolute', left: 160 + i * 360 - 70, top: 890, width: 140, textAlign: 'center', opacity: s, transform: `scale(${0.6 + 0.4 * s})` }}>
-            <div style={{ width: 140, height: 140, borderRadius: 70, background: i === 2 ? C.blanco : 'transparent', border: `4px solid ${C.blanco}`, margin: '0 auto' }} />
+          <div key={p} style={{ position: 'absolute', left: 160 + i * 360 - 70, top: 890, width: 140, textAlign: 'center', opacity: s2, transform: `scale(${0.6 + 0.4 * s2})` }}>
+            <div style={{ width: 140, height: 140, borderRadius: 70, background: `rgba(255,255,255,${lleno})`, border: `4px solid ${C.blanco}`, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg width={60} height={60} viewBox="0 0 56 56" fill="none" stroke={icono} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round">
+                {i === 0 && <path d="M10 14 h36 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 h-20 l-10 9 v-9 h-6 a4 4 0 0 1 -4 -4 v-16 a4 4 0 0 1 4 -4z" />}
+                {i === 1 && (
+                  <>
+                    <circle cx={24} cy={24} r={13} />
+                    <path d="M34 34 L46 46" />
+                  </>
+                )}
+                {i === 2 && <path d="M12 29 L23 40 L44 17" />}
+              </svg>
+            </div>
             <div style={{ marginTop: 14, fontFamily, fontWeight: 800, fontSize: 22, letterSpacing: 3, color: 'rgba(255,255,255,0.85)' }}>{p}</div>
           </div>
         );
