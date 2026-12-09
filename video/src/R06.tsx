@@ -10,16 +10,16 @@ import { R } from './Feed';
 // ciudad, e ilustraciones animadas del producto (más claras que las capturas). Sin locución. Sujeto: Citixen, no la IA.
 
 const T = {
-  oscura: [0, 3.4],
+  oscura: [0.0, 3.4],
   escanea: [3.4, 7.4],
   escribe: [7.4, 11.3],
   llega: [11.3, 15.3],
-  junta: [15.3, 19.5],
-  decide: [19.5, 23.4],
-  obra: [23.4, 26.6],
-  vecino: [26.6, 30.8],
-  iluminada: [30.8, 34.2],
-  cierre: [34.2, 38.0],
+  junta: [15.3, 23.3],
+  decide: [23.3, 27.2],
+  obra: [27.2, 30.4],
+  vecino: [30.4, 34.6],
+  iluminada: [34.6, 38.0],
+  cierre: [38.0, 41.8],
 } as const;
 export const DURACION_R06 = Math.round(T.cierre[1] * FPS);
 
@@ -289,22 +289,29 @@ const S5: React.FC = () => {
     [80, 1300],
     [600, 1330],
   ];
-  const junta = interpolate(frame / fps, [1.1, 2.0], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => x * x });
-  const tarjeta = spring({ frame: frame - Math.round(2.0 * fps), fps, config: { damping: 12 } });
-  const ok = spring({ frame: frame - Math.round(2.7 * fps), fps, config: { damping: 12 } });
+  // Pablo (9-dic): los aportes llegan de a uno y se dejan leer; recién después se juntan en el tema.
+  const LLEGA = 0.4, CADA = 0.7, JUNTA = LLEGA + citas.length * CADA + 0.8;
+  const junta = interpolate(frame / fps, [JUNTA, JUNTA + 0.9], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (x) => x * x });
+  const tarjeta = spring({ frame: frame - Math.round((JUNTA + 0.8) * fps), fps, config: { damping: 12 } });
+  const ok = spring({ frame: frame - Math.round((JUNTA + 1.6) * fps), fps, config: { damping: 12 } });
+  const titulo1 = interpolate(frame / fps, [JUNTA - 0.2, JUNTA + 0.2], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const recibidos = citas.filter((_, i) => frame / fps >= LLEGA + i * CADA).length;
   return (
     <Fondo>
       {citas.map((c, i) => {
-        const a = spring({ frame: frame - 2 - i * 3, fps, config: { damping: 14 } });
+        const a = spring({ frame: frame - Math.round((LLEGA + i * CADA) * fps), fps, config: { damping: 15, stiffness: 120 } });
         const [x, y] = posiciones[i];
         const cx = x + (330 - x) * junta;
-        const cy = y + (950 - y) * junta;
+        const cy = y + (950 - y) * junta + (1 - a) * 160;
         return (
-          <div key={c} style={{ position: 'absolute', left: cx, top: cy, padding: '16px 22px', borderRadius: 22, background: '#fff', fontFamily, fontWeight: 600, fontSize: 26, color: C.navy, opacity: a * (1 - junta), transform: `scale(${(0.8 + a * 0.2) * (1 - junta * 0.5)})`, boxShadow: '0 10px 26px rgba(0,0,0,0.3)' }}>
+          <div key={c} style={{ position: 'absolute', left: cx, top: cy, padding: '18px 26px', borderRadius: 22, background: '#fff', fontFamily, fontWeight: 600, fontSize: 32, color: C.navy, opacity: a * (1 - junta), transform: `scale(${(0.85 + a * 0.15) * (1 - junta * 0.5)})`, boxShadow: '0 10px 26px rgba(0,0,0,0.3)' }}>
             {c}
           </div>
         );
       })}
+      <div style={{ position: 'absolute', left: 72, top: 1660, fontFamily, fontWeight: 800, fontSize: 30, letterSpacing: 2, color: C.blanco, opacity: (recibidos > 0 ? 1 : 0) * (1 - junta) }}>
+        +{recibidos} {recibidos === 1 ? 'APORTE NUEVO' : 'APORTES NUEVOS'}
+      </div>
       <div style={{ position: 'absolute', left: 140, right: 200, top: 820, padding: 40, borderRadius: 36, background: '#fff', fontFamily, opacity: tarjeta, transform: `scale(${0.7 + tarjeta * 0.3})`, boxShadow: '0 30px 70px rgba(0,0,0,0.45)' }}>
         <div style={{ fontWeight: 800, fontSize: 24, letterSpacing: 3, color: C.celeste }}>TEMA</div>
         <div style={{ fontWeight: 900, fontSize: 70, color: '#021B4E', letterSpacing: -2 }}>Iluminación</div>
@@ -316,7 +323,12 @@ const S5: React.FC = () => {
           ✓ Confirmado por el equipo
         </div>
       </div>
-      <Titular antes="Citixen junta los aportes:" resalte="lo que más se repite es la iluminación." tam={68} />
+      <div style={{ opacity: titulo1 }}>
+        <Titular antes="Llegan más aportes" resalte="de otros vecinos." tam={80} />
+      </div>
+      <Sequence from={Math.round(JUNTA * fps)} layout="none">
+        <Titular antes="Citixen junta los aportes:" resalte="lo que más se repite es la iluminación." tam={68} />
+      </Sequence>
     </Fondo>
   );
 };
