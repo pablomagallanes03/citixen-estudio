@@ -65,15 +65,26 @@ const Titular: React.FC<{ antes: string; resalte?: string; top?: number; tam?: n
 };
 
 // Video real a pantalla completa, con degradado para que el texto se lea.
-const Toma: React.FC<{ src: string; desde?: number; brillo?: number; zoom?: [number, number] }> = ({ src, desde = 0, brillo = 1, zoom = [1.03, 1.1] }) => {
+// abajo: el video entra a lo ancho apoyado abajo (no recorta los costados) y arriba queda una copia desenfocada.
+const Toma: React.FC<{ src: string; desde?: number; brillo?: number; zoom?: [number, number]; abajo?: boolean }> = ({ src, desde = 0, brillo = 1, zoom = [1.03, 1.1], abajo = false }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
   const z = interpolate(frame, [0, durationInFrames], zoom);
+  const v = (estilo: React.CSSProperties) => <OffthreadVideo src={staticFile(src)} muted trimBefore={Math.round(desde * fps)} style={estilo} />;
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#000' }}>
-      <AbsoluteFill style={{ transform: `scale(${z})`, filter: `brightness(${brillo})` }}>
-        <OffthreadVideo src={staticFile(src)} muted trimBefore={Math.round(desde * fps)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-      </AbsoluteFill>
+      {abajo ? (
+        <>
+          <AbsoluteFill style={{ filter: `blur(40px) brightness(${0.55 * brillo})`, transform: 'scale(1.2)' }}>{v({ width: '100%', height: '100%', objectFit: 'cover' })}</AbsoluteFill>
+          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 1440, transform: `scale(${z})`, transformOrigin: '50% 100%', filter: `brightness(${brillo})`, maskImage: 'linear-gradient(180deg, transparent 0, #000 140px)', WebkitMaskImage: 'linear-gradient(180deg, transparent 0, #000 140px)' }}>
+            {v({ width: '100%', height: '100%', objectFit: 'cover' })}
+          </div>
+        </>
+      ) : (
+        <AbsoluteFill style={{ transform: `scale(${z})`, filter: `brightness(${brillo})` }}>
+          {v({ width: '100%', height: '100%', objectFit: 'cover' })}
+        </AbsoluteFill>
+      )}
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(2,27,78,0.8) 0%, rgba(2,27,78,0.15) 38%, rgba(2,27,78,0) 60%, rgba(2,27,78,0.5) 100%)' }} />
     </AbsoluteFill>
   );
@@ -105,7 +116,7 @@ const S1: React.FC = () => {
 const S2: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const corte = Math.round(1.8 * fps);
+  const corte = Math.round(2.0 * fps);
   const t = (frame - corte) / fps;
   const leido = t > 1.0;
   const ok = spring({ frame: frame - corte - Math.round(1.0 * fps), fps, config: { damping: 13 } });
@@ -113,7 +124,7 @@ const S2: React.FC = () => {
   return (
     <AbsoluteFill>
       {frame < corte ? (
-        <Toma src="r06/escanea.mp4" desde={0.5} zoom={[1.05, 1.1]} />
+        <Toma src="r06/escanea-plaza.mp4" abajo zoom={[1.0, 1.04]} />
       ) : (
         <Fondo>
           <Telefono x={190} y={560} w={640} h={1160}>
