@@ -370,6 +370,10 @@ export const PortadaR01: React.FC = () => (
   />
 );
 
+export const PortadaR06: React.FC = () => (
+  <PortadaReel foto="r06/escanea-plaza.png" ceja="CÓMO FUNCIONA" titulo={<>Del QR <R>a la obra.</R></>} tam={124} />
+);
+
 // ───────── Carrusel «Digitalizar trámites no es modernizar el Estado» en el estilo del perfil (6-dic) ─────────
 // Textos aprobados por Pablo; el llamado final va a la demo porque la guía quedó para más adelante.
 

@@ -172,7 +172,7 @@ const S2: React.FC = () => {
           </Telefono>
         </Fondo>
       )}
-      <Titular antes="Un vecino ve el QR." resalte="Lo escanea." tam={82} />
+      <Titular antes="Una vecina ve el QR." resalte="Lo escanea." tam={82} />
     </AbsoluteFill>
   );
 };
