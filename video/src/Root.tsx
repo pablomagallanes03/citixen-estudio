@@ -9,7 +9,7 @@ import { R05, DURACION_R05 } from './R05';
 import { R06, DURACION_R06 } from './R06';
 import { C01, C02, LAMINAS_C01, LAMINAS_C02, ANCHO_C, ALTO_C } from './Carruseles';
 import { P01, P02, P03, P04, LAMINAS_P } from './Publicaciones';
-import { SEMANA1, crearSerie, ANCHO_F, ALTO_F, PortadaR01, PortadaR06, CarruselDigitalizarFeed, DIGITALIZAR, CarruselDigitalizar2, DIGITALIZAR2 } from './Feed';
+import { SEMANA1, crearSerie, ANCHO_F, ALTO_F, PortadaR01, PortadaR06, CarruselDigitalizarFeed, DIGITALIZAR, CarruselDigitalizar2, DIGITALIZAR2, CarruselDigitalizar3, DIGITALIZAR3 } from './Feed';
 import { CarruselDigitalizar, LAMINAS_DIGITALIZAR } from './Editorial';
 import { GuiaEscucha, PAGINAS_GUIA } from './Guia';
 import { ALTO, ANCHO, FPS } from './marca';
@@ -34,6 +34,7 @@ export const Root: React.FC = () => (
     <Composition id="PortadaR01" component={PortadaR01} durationInFrames={1} fps={FPS} width={1080} height={1920} />
     <Composition id="Digitalizar" component={CarruselDigitalizar} durationInFrames={LAMINAS_DIGITALIZAR.length} fps={FPS} width={1080} height={1350} />
     <Composition id="Guia" component={GuiaEscucha} durationInFrames={PAGINAS_GUIA.length} fps={FPS} width={1080} height={1350} />
+    <Composition id="Digitalizar3" component={CarruselDigitalizar3} durationInFrames={DIGITALIZAR3.length} fps={FPS} width={1080} height={1350} />
     <Composition id="Digitalizar2" component={CarruselDigitalizar2} durationInFrames={DIGITALIZAR2.length} fps={FPS} width={1080} height={1350} />
     <Composition id="DigitalizarFeed" component={CarruselDigitalizarFeed} durationInFrames={DIGITALIZAR.length} fps={FPS} width={1080} height={1350} />
     <Composition id="R05" component={R05} durationInFrames={DURACION_R05} fps={FPS} width={ANCHO} height={ALTO} />

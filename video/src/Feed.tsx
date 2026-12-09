@@ -127,6 +127,7 @@ export type Pieza = {
   fondo: Fondo;
   foto?: string; // ruta dentro de public/
   focoFoto?: string; // object-position
+  filtroFoto?: string; // filtro CSS de la foto (p. ej. desaturar, estilo editorial)
   telefono?: { src: string; ancho?: number; posicion?: string };
   captura?: { src: string; zona: [number, number, number, number]; anchoImg?: number };
   ceja?: string;
@@ -149,7 +150,7 @@ export const Publicacion: React.FC<{ p: Pieza }> = ({ p }) => {
     <AbsoluteFill style={{ background: f.bg, fontFamily, color: colorTexto, overflow: 'hidden' }}>
       {conFoto ? (
         <>
-          <Img src={staticFile(p.foto as string)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.focoFoto ?? 'center' }} />
+          <Img src={staticFile(p.foto as string)} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: p.focoFoto ?? 'center', filter: p.filtroFoto }} />
           <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(2,27,78,0.55) 0%, rgba(2,27,78,0.1) 30%, rgba(2,27,78,0.55) 55%, rgba(2,27,78,0.96) 100%)' }} />
         </>
       ) : (
@@ -703,4 +704,61 @@ export const DIGITALIZAR2: Pieza[] = [
 export const CarruselDigitalizar2: React.FC = () => {
   const f = useCurrentFrame();
   return <Publicacion p={DIGITALIZAR2[Math.min(f, DIGITALIZAR2.length - 1)]} />;
+};
+
+// ───────── v3 (9-dic): Pablo: «muy de cajas, mucho texto, la idea no convence». Editorial: fotos desaturadas,
+// una frase por lámina, sin recuadros. Arco: la fila desapareció → el reclamo llega y no pasa nada → qué es modernizar.
+const DESATURAR = 'grayscale(0.75) contrast(1.05) brightness(0.9)';
+export const DIGITALIZAR3: Pieza[] = [
+  { ...DIGITALIZAR[0], filtroFoto: DESATURAR },
+  {
+    fondo: 'noche',
+    foto: 'feed/sala-espera.jpg',
+    filtroFoto: DESATURAR,
+    carrusel: true,
+    titulo: <>La fila <R>desapareció.</R></>,
+    tam: 128,
+    texto: 'Hoy el trámite se hace desde el teléfono. Bien.',
+    arriba: 860,
+    contador: '2 / 5',
+  },
+  {
+    fondo: 'noche',
+    foto: 'feed/mujer-celular.jpg',
+    filtroFoto: DESATURAR,
+    focoFoto: 'center 30%',
+    carrusel: true,
+    titulo: <>El reclamo llegó. <R>¿Y después?</R></>,
+    tam: 112,
+    texto: '«Recibido. Número 48213.» Y nunca más supo nada.',
+    arriba: 800,
+    contador: '3 / 5',
+  },
+  {
+    fondo: 'navy',
+    carrusel: true,
+    titulo: <>Modernizar no es cambiar el papel por una pantalla. Es <R>escuchar, entender y responder.</R></>,
+    tam: 86,
+    arriba: 230,
+    recorrido: 3,
+    contador: '4 / 5',
+  },
+  {
+    fondo: 'claro',
+    carrusel: true,
+    titulo: <>Un municipio moderno no es el que más digitaliza. Es el que <R>mejor responde.</R></>,
+    tam: 96,
+    arriba: 400,
+    extra: (
+      <div style={{ marginTop: 90, fontWeight: 700, fontSize: 34, color: 'rgba(2,27,78,0.75)' }}>
+        Pruébalo con datos de prueba: <span style={{ color: '#021B4E', fontWeight: 900, borderBottom: `5px solid ${C.coral}` }}>panel.citixen.app/demo</span>
+      </div>
+    ),
+    contador: '5 / 5',
+  },
+];
+
+export const CarruselDigitalizar3: React.FC = () => {
+  const f = useCurrentFrame();
+  return <Publicacion p={DIGITALIZAR3[Math.min(f, DIGITALIZAR3.length - 1)]} />;
 };
