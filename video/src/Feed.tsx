@@ -586,3 +586,121 @@ export const CarruselDigitalizarFeed: React.FC = () => {
   const f = useCurrentFrame();
   return <Publicacion p={DIGITALIZAR[Math.min(f, DIGITALIZAR.length - 1)]} />;
 };
+
+// ───────── Carrusel «Digitalizar trámites…» v2 (9-dic): Pablo vio el contenido confuso y vacío.
+// Una idea fuerte por lámina, con un párrafo que la explique; portada, conclusión y cierre se mantienen.
+
+const AntesAhora: React.FC = () => {
+  const filas: [string, string, boolean][] = [
+    ['ANTES', 'Una fila de 40 minutos para dejar un reclamo.', false],
+    ['AHORA', 'Un formulario en línea de 2 minutos.', false],
+    ['LO QUE NO CAMBIÓ', 'Nadie sabe qué piensa el barrio, ni qué pasó con el reclamo.', true],
+  ];
+  return (
+    <div style={{ marginTop: 56, display: 'flex', flexDirection: 'column', gap: 22 }}>
+      {filas.map(([e, t, a]) => (
+        <div key={e} style={{ padding: '24px 30px', borderRadius: 24, border: `3px solid ${a ? C.celeste : 'rgba(255,255,255,0.35)'}`, background: a ? 'rgba(60,158,206,0.22)' : 'rgba(255,255,255,0.06)' }}>
+          <div style={{ fontWeight: 800, fontSize: 22, letterSpacing: 4, color: C.celeste }}>{e}</div>
+          <div style={{ fontWeight: a ? 800 : 600, fontSize: 34, lineHeight: 1.25, marginTop: 6 }}>{t}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const DosColumnas: React.FC = () => {
+  const col = (titulo: string, items: string[], acento: boolean) => (
+    <div style={{ flex: 1, padding: '40px 30px 46px', borderRadius: 26, border: `3px solid ${acento ? '#0A3D91' : 'rgba(2,27,78,0.3)'}`, background: acento ? '#0A3D91' : 'rgba(255,255,255,0.6)', color: acento ? '#fff' : '#021B4E' }}>
+      <div style={{ fontWeight: 900, fontSize: 32, letterSpacing: 3, color: acento ? C.celeste : '#0A3D91' }}>{titulo}</div>
+      {items.map((t) => (
+        <div key={t} style={{ fontWeight: 600, fontSize: 38, lineHeight: 1.25, marginTop: 34, paddingLeft: 28, position: 'relative' }}>
+          <span style={{ position: 'absolute', left: 0, top: 18, width: 13, height: 13, borderRadius: 7, background: acento ? C.celeste : '#0A3D91' }} />
+          {t}
+        </div>
+      ))}
+    </div>
+  );
+  return (
+    <div style={{ marginTop: 56, display: 'flex', gap: 24 }}>
+      {col('DIGITALIZAR', ['Pedir turno en línea', 'Reclamar por formulario', 'Pagar con QR'], false)}
+      {col('MODERNIZAR', ['Saber qué pide cada barrio', 'Decidir con evidencia', 'Contar qué se hizo y por qué'], true)}
+    </div>
+  );
+};
+
+const ReclamoPerdido: React.FC = () => (
+  <div style={{ marginTop: 50 }}>
+    <div style={{ display: 'inline-block', padding: '26px 32px', borderRadius: 24, background: '#fff', color: '#021B4E', boxShadow: '0 20px 50px rgba(0,0,0,0.35)' }}>
+      <div style={{ fontWeight: 800, fontSize: 22, letterSpacing: 3, color: '#0A3D91' }}>RECLAMO N.º 48213</div>
+      <div style={{ fontWeight: 800, fontSize: 40, marginTop: 8 }}>«La plaza está oscura de noche»</div>
+      <div style={{ fontWeight: 700, fontSize: 26, marginTop: 10, color: '#2e7d4f' }}>✓ Recibido</div>
+    </div>
+    <div style={{ fontWeight: 700, fontSize: 38, marginTop: 26, opacity: 0.85 }}>…y nunca más supo nada.</div>
+    <div style={{ marginTop: 50, display: 'flex', flexWrap: 'wrap', gap: 14 }}>
+      {['Web', 'WhatsApp', 'Correo', 'Redes', 'Mostrador'].map((c) => (
+        <span key={c} style={{ padding: '12px 24px', borderRadius: 999, border: '3px solid rgba(255,255,255,0.35)', fontWeight: 700, fontSize: 32 }}>{c}</span>
+      ))}
+    </div>
+    <div style={{ fontWeight: 800, fontSize: 42, lineHeight: 1.25, marginTop: 30 }}>
+      Cien vecinos dicen lo mismo por cinco canales. <span style={{ color: C.celeste }}>Nadie ve que es el mismo problema.</span>
+    </div>
+  </div>
+);
+
+const TresCosas: React.FC = () => {
+  const filas: [0 | 1 | 2, string, string][] = [
+    [0, 'Escucha', 'Todo el año, donde pasa la vida del barrio. No una encuesta cada tanto.'],
+    [1, 'Entiende', 'Junta lo que se repite y lo respalda con las palabras de la gente.'],
+    [2, 'Responde', 'Cuenta qué se hace, qué no y por qué. Aunque la respuesta sea «todavía no».'],
+  ];
+  return (
+    <div style={{ marginTop: 70, display: 'flex', flexDirection: 'column', gap: 52 }}>
+      {filas.map(([i, t, d]) => (
+        <div key={t} style={{ display: 'flex', gap: 30, alignItems: 'flex-start' }}>
+          <div style={{ flexShrink: 0, width: 104, height: 104, borderRadius: 52, background: C.celeste, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <IconoPaso tipo={i} color="#021B4E" />
+          </div>
+          <div>
+            <div style={{ fontWeight: 900, fontSize: 60, letterSpacing: -1.5 }}>{t}</div>
+            <div style={{ fontWeight: 500, fontSize: 36, lineHeight: 1.3, marginTop: 8, opacity: 0.85 }}>{d}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const CierreDemo: React.FC = () => (
+  <div style={{ marginTop: 70, paddingTop: 50, borderTop: '3px solid rgba(2,27,78,0.25)' }}>
+    <div style={{ fontWeight: 800, fontSize: 28, letterSpacing: 5, color: '#0A3D91' }}>¿TRABAJAS EN UN MUNICIPIO?</div>
+    <div style={{ fontWeight: 600, fontSize: 36, lineHeight: 1.3, marginTop: 16, color: 'rgba(2,27,78,0.8)' }}>
+      Recorre Citixen Escucha en un municipio de demostración con datos de prueba.
+    </div>
+    <div style={{ marginTop: 40 }}>
+      <span style={{ padding: '20px 40px', borderRadius: 999, background: C.coral, color: '#021B4E', fontWeight: 800, fontSize: 42 }}>panel.citixen.app/demo</span>
+    </div>
+  </div>
+);
+
+// 5 láminas (Pablo pidió menos, 9-dic): portada, diferencia, ejemplo, propuesta y conclusión con la demo.
+export const DIGITALIZAR2: Pieza[] = [
+  DIGITALIZAR[0],
+  { fondo: 'claro', carrusel: true, ceja: 'LA DIFERENCIA', titulo: <>Digitalizar es hacer lo mismo, más rápido. <R>Modernizar es hacer algo distinto.</R></>, tam: 80, arriba: 200, extra: <DosColumnas />, contador: '2 / 5' },
+  { fondo: 'noche', carrusel: true, ceja: 'UN EJEMPLO', titulo: <>El reclamo entra digital… <R>y se pierde igual.</R></>, tam: 92, arriba: 200, extra: <ReclamoPerdido />, contador: '3 / 5' },
+  { fondo: 'navy', carrusel: true, ceja: 'LA PROPUESTA', titulo: <>Un Estado moderno <R>hace tres cosas.</R></>, tam: 100, arriba: 200, extra: <TresCosas />, contador: '4 / 5' },
+  {
+    fondo: 'claro',
+    carrusel: true,
+    ceja: 'CONCLUSIÓN',
+    titulo: <>Un municipio moderno no es el que más digitaliza. Es el que <R>mejor responde.</R></>,
+    tam: 84,
+    arriba: 200,
+    extra: <CierreDemo />,
+    contador: '5 / 5',
+  },
+];
+
+export const CarruselDigitalizar2: React.FC = () => {
+  const f = useCurrentFrame();
+  return <Publicacion p={DIGITALIZAR2[Math.min(f, DIGITALIZAR2.length - 1)]} />;
+};
