@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Img, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { C, fontFamily, FPS } from './marca';
 import { Fondo } from './plantilla';
 import { LogoCitixen } from './logo';
@@ -70,13 +70,15 @@ const Toma: React.FC<{ src: string; desde?: number; brillo?: number; zoom?: [num
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
   const z = interpolate(frame, [0, durationInFrames], zoom);
-  const v = (estilo: React.CSSProperties) => <OffthreadVideo src={staticFile(src)} muted trimBefore={Math.round(desde * fps)} style={estilo} />;
+  const esImagen = /\.(png|jpe?g)$/i.test(src);
+  const v = (estilo: React.CSSProperties) =>
+    esImagen ? <Img src={staticFile(src)} style={estilo} /> : <OffthreadVideo src={staticFile(src)} muted trimBefore={Math.round(desde * fps)} style={estilo} />;
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: '#000' }}>
       {abajo ? (
         <>
           <AbsoluteFill style={{ filter: `blur(40px) brightness(${0.55 * brillo})`, transform: 'scale(1.2)' }}>{v({ width: '100%', height: '100%', objectFit: 'cover' })}</AbsoluteFill>
-          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 1440, transform: `scale(${z})`, transformOrigin: '50% 100%', filter: `brightness(${brillo})`, maskImage: 'linear-gradient(180deg, transparent 0, #000 140px)', WebkitMaskImage: 'linear-gradient(180deg, transparent 0, #000 140px)' }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 1440, transform: `scale(${z})`, transformOrigin: '55% 62%', filter: `brightness(${brillo})`, maskImage: 'linear-gradient(180deg, transparent 0, #000 140px)', WebkitMaskImage: 'linear-gradient(180deg, transparent 0, #000 140px)' }}>
             {v({ width: '100%', height: '100%', objectFit: 'cover' })}
           </div>
         </>
@@ -124,7 +126,7 @@ const S2: React.FC = () => {
   return (
     <AbsoluteFill>
       {frame < corte ? (
-        <Toma src="r06/escanea-plaza.mp4" abajo zoom={[1.0, 1.04]} />
+        <Toma src="r06/escanea-plaza.png" abajo zoom={[1.0, 1.22]} />
       ) : (
         <Fondo>
           <Telefono x={190} y={560} w={640} h={1160}>
